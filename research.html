@@ -10,7 +10,7 @@ is_archive: true
   <div>
     <p class="er-kicker">RESEARCH NOTES / 公开研究笔记</p>
     <h1>生成模型研究<span>每天只读真正值得读的论文。</span></h1>
-    <p class="er-lead">围绕图像与视频生成、强化学习、少步蒸馏和多模态评测。以真实实验、方法图解、开源状态和复现建议为核心，不堆砌论文标题。</p>
+    <p class="er-lead">原论文结构图 · 结果图 · 对照实验表</p>
     <div class="er-archive-stat"><strong>{{issues.size}}</strong><span>期已公开精选</span></div>
   </div>
   <figure class="er-topic-chart research-figure">
@@ -34,11 +34,13 @@ is_archive: true
   <div>
     <time datetime="{{post.date|date:'%Y-%m-%d'}}">{{post.date|date:'%Y.%m.%d'}}{% if forloop.first %} · 最新一期{% endif %}</time>
     <h2><a href="{{post.url|relative_url}}">{{post.title|escape}}</a></h2>
-    <p class="er-card-description">{{post.description|escape}}</p>
+    
     <div class="er-tags">{% for tag in post.tags limit:5 %}<span>{{tag|escape}}</span>{% endfor %}</div>
-    <a class="er-card-link" href="{{post.url|relative_url}}">阅读全文与实验对照 →</a>
+    <a class="er-card-link" href="{{post.url|relative_url}}">查看论文原图与实验表 →</a>
   </div>
-  {% if post.hero_chart %}
+  {% if post.cover_figure %}
+  <figure class="er-card-paper"><a href="{{post.url|relative_url}}"><img src="{{post.cover_figure.url|escape}}" alt="{{post.cover_figure.label|escape}}" loading="lazy" decoding="async"></a><figcaption>{{post.cover_figure.label|escape}} · {{post.cover_figure.number|escape}} / {{post.cover_figure.author|escape}} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+  {% elsif post.hero_chart %}
   <div class="er-card-snapshot">
     <p class="er-overline">本期实验速览</p>
     <h3>{{post.hero_chart.title|escape}}</h3>

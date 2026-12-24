@@ -6,7 +6,7 @@
 <title>{{ page.title | escape }} · Research Notes</title>
 <meta name="description" content="{{ page.description | default: '生成模型研究精选' | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/editorial-research-v1.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/editorial-research-gallery.css' | relative_url }}">
 <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ '/feed.xml' | relative_url }}">
 <script>(function(){var t=localStorage.getItem('researchTheme');if(t)document.documentElement.dataset.theme=t;})();</script>
 </head>
@@ -22,14 +22,14 @@
 {% if page.is_archive %}
 {{ content }}
 {% else %}
-  <section class="er-article-hero">
+  <section class="er-article-hero{% if page.figures_only %} er-figure-hero{% endif %}">
     <div class="er-breadcrumb"><a href="{{ '/research/' | relative_url }}">← 研究归档</a><span> / </span><time datetime="{{page.date|date:'%Y-%m-%d'}}">{{page.date|date:'%Y.%m.%d'}}</time></div>
-    <p class="er-kicker">RESEARCH DIGEST <span>·</span> CURATED PAPER NOTES</p>
+    {% if page.figures_only %}<p class="er-kicker">FIGURES &amp; TABLES</p>{% else %}<p class="er-kicker">RESEARCH DIGEST <span>·</span> CURATED PAPER NOTES</p>{% endif %}
     <h1>{{ page.title | escape }}</h1>
-    <p class="er-lead">{{ page.description | escape }}</p>
+    {% unless page.figures_only %}<p class="er-lead">{{ page.description | escape }}</p>{% endunless %}
     <div class="er-tags">{% for tag in page.tags %}<span>{{tag|escape}}</span>{% endfor %}</div>
   </section>
-  {% if page.hero_chart %}
+  {% if page.hero_chart and page.figures_only != true %}
   <section class="er-dashboard" aria-label="本期关键数据">
     <div class="er-metrics">
       <p class="er-overline">本期先看这里</p>
@@ -49,9 +49,10 @@
     </div>
   </section>
   {% endif %}
-  <div class="er-reading-grid">
+  {% if page.figures_only %}<div class="er-gallery-guide"><span>原论文图 · 实验表 · 点击原图放大</span><span>无转载许可的图片提供原图直链。数值均来自作者报告。</span></div><nav id="er-toc-list" class="er-gallery-toc" aria-label="论文目录"></nav>{% endif %}
+  <div class="er-reading-grid{% if page.figures_only %} er-gallery-grid{% endif %}">
     <article class="er-prose" id="article">{{ content }}</article>
-    <aside class="er-aside"><div class="er-toc"><p class="er-overline">ON THIS PAGE</p><h2>本文目录</h2><nav id="er-toc-list" aria-label="文章目录"></nav><hr><p>本栏目关注可验证的技术证据，报告值与复现实测分开呈现。</p><a href="{{ '/research/' | relative_url }}">浏览历期精选 →</a></div></aside>
+    {% unless page.figures_only %}<aside class="er-aside"><div class="er-toc"><p class="er-overline">ON THIS PAGE</p><h2>本文目录</h2><nav id="er-toc-list" aria-label="文章目录"></nav><hr><p>本栏目关注可验证的技术证据，报告值与复现实测分开呈现。</p><a href="{{ '/research/' | relative_url }}">浏览历期精选 →</a></div></aside>{% endunless %}
   </div>
 {% endif %}
 </main>

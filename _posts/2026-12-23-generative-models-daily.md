@@ -7,16 +7,17 @@ tags: [少步蒸馏, DiT, 强化学习, 图像编辑]
 description: "条件感知蒸馏、少步多样性与 ART 轨迹重放一致性。"
 highlights: [{"label":"四步 HPS","value":".3006 → .3200","detail":"ASCSD：CA+DM vs CA+Traj。"},{"label":"多样性 LPIPS","value":".641 → .711","detail":"Imprint vs DMD，同 prompt 不同样本。"},{"label":"Imprint 训练成本","value":"95.9 GPUh","detail":"与其他方法训练预算并不相同。"}]
 hero_chart: {"title":"Imprint · 多样性 LPIPS","max":1,"bars":[{"label":"DMD","value":0.641,"display":".641"},{"label":"DMD2","value":0.665,"display":".665"},{"label":"π-Flow","value":0.655,"display":".655"},{"label":"Imprint","value":0.711,"display":".711"}],"note":"同 prompt 的不同生成样本，越高越多样，不代表重建更精确。","source":"https://arxiv.org/abs/2612.35006"}
+figures_only: true
+cover_figure: {"url":"https://arxiv.org/html/2612.35009v1/main_diagram.png","number":"Fig. 1","label":"ASCSD · 条件感知蒸馏","author":"Liangyu Yuan, Dongyang Liu, Zheng Xiong","paper":"https://arxiv.org/html/2612.35009"}
 ---
 
-本文为原期研究精选的公开归档，按原发布日期整理。数字为论文作者报告，未独立复现；不同任务、指标和算力预算不直接混比。
+## ASCSD · 条件感知蒸馏
 
+<div class="paper-source-links"><a href="https://arxiv.org/html/2612.35009">论文原文 ↗</a><a href="https://github.com/851695e35/ASCSD">项目 / 代码 ↗</a></div>
 
-## 01 · ASCSD：条件感知和轨迹锚点
+<figure class="paper-figure"><a href="https://arxiv.org/html/2612.35009v1/main_diagram.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.35009v1/main_diagram.png" alt="Fig. 1 条件细粒度与速度/轨迹 anchor" loading="lazy" decoding="async"></a><figcaption><strong>Fig. 1 · 条件细粒度与速度/轨迹 anchor</strong><span>原图：Liangyu Yuan, Dongyang Liu, Zheng Xiong，<a href="https://arxiv.org/html/2612.35009">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
 
-[论文](https://arxiv.org/html/2612.35009) · [MIT 代码](https://github.com/851695e35/ASCSD)
-
-将条件和无条件分数之差提取为条件感知的监督（CA），用冻结 teacher 的速度或轨迹锚点减少 Student 偏离。四步 Klein Base 9B、COCO10K：
+<figure class="paper-figure"><a href="https://arxiv.org/html/2612.35009v1/qualitative_main.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.35009v1/qualitative_main.png" alt="Fig. 6 4B 定性对比" loading="lazy" decoding="async"></a><figcaption><strong>Fig. 6 · 4B 定性对比</strong><span>原图：Liangyu Yuan, Dongyang Liu, Zheng Xiong，<a href="https://arxiv.org/html/2612.35009">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
 
 | 变体 | HPS ↑ | Pick ↑ | FID-T ↓ |
 |---|---:|---:|---:|
@@ -25,24 +26,15 @@ hero_chart: {"title":"Imprint · 多样性 LPIPS","max":1,"bars":[{"label":"DMD"
 | CA + Vel | .3185 | 22.79 | 24.49 |
 | CA + DM + Vel | .2944 | 22.39 | 13.15 |
 
-<figure class="research-figure"><figcaption><strong>同一四步设置的 HPS</strong></figcaption><div class="research-bars">
-<div class="research-bar"><span>CA + DM</span><i style="--bar:85.89%"></i><b>0.3006</b></div>
-<div class="research-bar"><span>CA + Traj</span><i style="--bar:91.43%"></i><b>0.32</b></div>
-<div class="research-bar"><span>CA + Vel</span><i style="--bar:91.00%"></i><b>0.3185</b></div>
-<div class="research-bar"><span>CA + DM + Vel</span><i style="--bar:84.11%"></i><b>0.2944</b></div>
-</div><p class="research-note">FID-T 是对 teacher 的距离，并非真实图像 FID；不要与 HPS 合成为单一分数。</p></figure>
+<p class="paper-caveat">四步 Klein Base 9B；FID-T 是 teacher 距离。</p>
 
-另一个 4B 末步感知监督对照：真实 FID 40.13→31.70，但 GenEval .774→.761。质量和条件执行并不总是同向，教师距离也不是实际质量的替代。
+## Imprint Learning · 少步多样性
 
-**启示：** 固定轨迹、噪声和推理步数，先对比速度 anchor 与轨迹 anchor 的实际方向，再判断是否适合现有蒸馏目标；尚未验证蒸馏完成的权重。
+<div class="paper-source-links"><a href="https://arxiv.org/html/2612.35006">论文原文 ↗</a><a href="https://github.com/rayryz/imprint-learning">项目 / 代码 ↗</a></div>
 
-## 02 · Imprint Learning：少步蒸馏中的多样性
+<div class="paper-figure-link"><a href="https://arxiv.org/html/2612.35006v1/method_overview.png" target="_blank" rel="noopener"><span>原论文图 · Fig. 3</span><strong>吸引、排斥及选择器 ↗</strong></a></div>
 
-[论文](https://arxiv.org/html/2612.35006) · [代码](https://github.com/rayryz/imprint-learning) · [模型及训练 prompt](https://huggingface.co/rayryz/imprint-learning)
-
-<div class="research-flow" aria-label="方法流程"><div><strong>Teacher 样本</strong><small>吸引</small></div><span aria-hidden="true">→</span><div><strong>Student 样本</strong><small>排斥</small></div><span aria-hidden="true">→</span><div><strong>访问中间状态</strong><small>细化方向</small></div><span aria-hidden="true">→</span><div><strong>评估</strong><small>多样性、正确性、成本</small></div></div>
-
-SD3.5-M 512 分辨率、四步对照：
+<div class="paper-figure-link"><a href="https://arxiv.org/html/2612.35006v1/qualitative_comparison.png" target="_blank" rel="noopener"><span>原论文图 · Fig. 5</span><strong>同种子多样性 ↗</strong></a></div>
 
 | 方法 | Diversity LPIPS ↑ | GenEval ↑ | GPU-hours |
 |---|---:|---:|---:|
@@ -51,19 +43,19 @@ SD3.5-M 512 分辨率、四步对照：
 | π-Flow | .655 | .701 | 68.9 |
 | Imprint | .711 | .685 | 95.9 |
 
-<figure class="research-figure"><figcaption><strong>同 prompt 多样性 LPIPS（越高越多样）</strong></figcaption><div class="research-bars">
+<p class="paper-caveat">四步 SD3.5-M；LPIPS 指同 prompt 样本多样性。</p>
+
+<figure class="research-figure"><figcaption><strong>原文数据重绘 · 同 prompt 多样性 LPIPS（越高越多样）</strong></figcaption><div class="research-bars">
 <div class="research-bar"><span>DMD</span><i style="--bar:64.10%"></i><b>0.641</b></div>
 <div class="research-bar"><span>DMD2</span><i style="--bar:66.50%"></i><b>0.665</b></div>
 <div class="research-bar"><span>π-Flow</span><i style="--bar:65.50%"></i><b>0.655</b></div>
 <div class="research-bar"><span>Imprint</span><i style="--bar:71.10%"></i><b>0.711</b></div>
 </div><p class="research-note">此处 LPIPS 是不同生成样本之间的多样性，不是重建误差；不同方法训练预算不相等。</p></figure>
 
-完整方法 FID 15.08，删除 repulsion 后为 34.93；GenEval .685 vs .504。不可直接外推到 Klein ART 或把选步反传等同于全轨迹精确反传。
 
-## 03 · 工程观察：ART replay 的 CFG 一致性
+## ART Replay · CFG 一致性
 
-[verl-omni PR #1106 49f9d9e](https://github.com/verl-project/verl-omni/pull/1106/files/49f9d9e3d1d263b702bb5fde69917d7df590612e)
+<div class="paper-source-links"><a href="https://github.com/verl-project/verl-omni/pull/1106/files/49f9d9e3d1d263b702bb5fde69917d7df590612e">论文原文 ↗</a></div>
 
-该更新修正特定 LTX-2.3 CFG 重建及条件分支问题，不证明其他图像训练实现出错。
+<p class="paper-caveat">仅 LTX-2.3 修复；相邻缓存状态不能精确反演原始 velocity。</p>
 
-**最小实验：** 如果缓存中保留实际相邻状态，先将冻结 actor 输入与原采样状态对齐，执行真实 scheduler 步和存储精度转换，再与缓存下一状态比较。这样能够低成本定位转移不一致。但即使转移相等，BF16 缓存也不能可靠反演原始 velocity；需要精确 guidance 时应保留真正的 post-CFG scheduler 输入量。不要把一个公开 PR 当作修改所有训练器的理由。
