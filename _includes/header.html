@@ -5,6 +5,7 @@
     <nav class="ds-nav-links" id="nav-links" aria-label="站点">
       <a href="https://codyshen0000.github.io/">个人主页</a>
       <span class="ds-nav-sep" aria-hidden="true"></span>
+      <a{% if page.url == '/research/' %} class="active"{% endif %} href="{{ '/research/' | relative_url }}">论文精选</a>
       <a{% if page.url == '/categories/' %} class="active"{% endif %} href="{{ '/categories/' | relative_url }}">分类</a>
       <a{% if page.url == '/tags/' %} class="active"{% endif %} href="{{ '/tags/' | relative_url }}">标签</a>
       <a{% if page.url == '/projects/' %} class="active"{% endif %} href="{{ '/projects/' | relative_url }}">项目</a>
