@@ -17,6 +17,7 @@ description: "局部互补偏好、多人编辑串扰及分模态 ART 工程进�
 不是把坏图丢弃，也不是把局部最优图拼接在一起；对构图相近的候选定位可信局部比较，独立计算区域 Flow-DPO 的偏好方向。
 
 <div class="research-flow" aria-label="方法流程"><div><strong>相关噪声</strong><small>对齐构图的候选</small></div><span aria-hidden="true">→</span><div><strong>局部对比</strong><small>定位互补成功与失败</small></div><span aria-hidden="true">→</span><div><strong>一致性过滤</strong><small>排除不可靠配对</small></div><span aria-hidden="true">→</span><div><strong>区域偏好损失</strong><small>全图独立评测</small></div></div>
+
 | Klein Base 9B | Base | Vanilla DPO | RePair |
 |---|---:|---:|---:|
 | GenEval | .83 | .84 | .87 |
@@ -28,6 +29,7 @@ description: "局部互补偏好、多人编辑串扰及分模态 ART 工程进�
 <div class="research-bar"><span>单方向</span><i style="--bar:52.80%"></i><b>0.528</b></div>
 <div class="research-bar"><span>完整 RePair</span><i style="--bar:54.20%"></i><b>0.542</b></div>
 </div><p class="research-note">单方向消融包含 GPT 编辑的数据构造变化，并非纯聚合对照。</p></figure>
+
 候选用 50 步 T2I 生成，训练代码及权重未核验。区域梯度冲突也不能由输出空间的局部方向直接推断为共享参数冲突。
 
 ## 02 · MIRAGE v2：多对象编辑中的目标串扰
@@ -42,6 +44,7 @@ description: "局部互补偏好、多人编辑串扰及分模态 ART 工程进�
 <div class="research-bar"><span>跨实例泄漏 · Base</span><i style="--bar:29.60%"></i><b>29.6</b></div>
 <div class="research-bar"><span>跨实例泄漏 · MIRAGE</span><i style="--bar:5.80%"></i><b>5.8</b></div>
 </div><p class="research-note">目标执行越高越好；泄漏越低越好。为作者抽样盲评，非四步或多参考身份绑定的证据。</p></figure>
+
 | 自动评估 | Base | MIRAGE |
 |---|---:|---:|
 | 感知画质 ↑ | 7.113 | 6.670 |

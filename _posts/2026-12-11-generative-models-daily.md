@@ -20,6 +20,7 @@ description: "局部 latent 编辑、中文字监督、真实分布蒸馏和轻�
 <div class="research-bar"><span>Klein 9B</span><i style="--bar:100.00%"></i><b>2.244</b></div>
 <div class="research-bar"><span>Revelio</span><i style="--bar:35.29%"></i><b>0.792</b></div>
 </div><p class="research-note">作者同任务对照；DiT 路径 2.83 倍加速，非端到端。</p></figure>
+
 | 指标 | Klein 9B | Revelio |
 |---|---:|---:|
 | GPT-4o 质量评分 | 4.585 | 4.578 |
@@ -52,6 +53,7 @@ Student 访问的状态由真实目标特征分布监督，而非仅拟合 Teach
 <div class="research-bar"><span>OPSD</span><i style="--bar:82.63%"></i><b>24.79</b></div>
 <div class="research-bar"><span>Turbo–DaRo</span><i style="--bar:80.63%"></i><b>24.19</b></div>
 </div><p class="research-note">作者报告的 FID；HPSv3 是不同量纲，另列于下。</p></figure>
+
 | 方法 | FID ↓ | HPSv3 ↑ |
 |---|---:|---:|
 | Turbo | 27.65 | 11.33 |
@@ -65,6 +67,7 @@ Student 访问的状态由真实目标特征分布监督，而非仅拟合 Teach
 [论文](https://arxiv.org/abs/2612.12225) · [项目页](https://echrao.github.io/DreamLite2/)
 
 <div class="research-flow" aria-label="方法流程"><div><strong>多 Teacher</strong><small>不同能力监督</small></div><span aria-hidden="true">→</span><div><strong>OPD</strong><small>Student 状态上对齐</small></div><span aria-hidden="true">→</span><div><strong>DMD2</strong><small>分布匹配蒸馏</small></div><span aria-hidden="true">→</span><div><strong>评测</strong><small>逐项检查能力保留</small></div></div>
+
 0.39B 模型的关键比较：
 
 | 方案 | GenEval | DPG | GEdit | ImgEdit |

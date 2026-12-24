@@ -87,6 +87,7 @@ Meitu MT Lab · [论文](https://arxiv.org/abs/2612.30379)
 <div class="research-bar"><span>Base</span><i style="--bar:69.75%"></i><b>27.9</b></div>
 <div class="research-bar"><span>增强整图参考</span><i style="--bar:85.75%"></i><b>34.3</b></div>
 </div><p class="research-note">1,125 个案例，人数准确率 85.0% / 84.9%；无序匹配不证明正确槽位。</p></figure>
+
 在参考图相似度匹配的比较范围内，没有复杂路由可靠地超过简单强度扫描（多重比较校正后）。这不等价于复杂方法一定无效，也不能把 embedding 偏好视为像素照抄证明。代码未公开，四步实验使用 Qwen LoRA 而非 Klein。
 
 **启示：** 同时评估未输入的同身份照片、明确的身份槽位、姿态变化、人数及场景，测量强度–表现曲线，避免只用参考相似度奖励。

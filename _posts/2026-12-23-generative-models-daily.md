@@ -29,6 +29,7 @@ description: "条件感知蒸馏、少步多样性与 ART 轨迹重放一致性�
 <div class="research-bar"><span>CA + Vel</span><i style="--bar:91.00%"></i><b>0.3185</b></div>
 <div class="research-bar"><span>CA + DM + Vel</span><i style="--bar:84.11%"></i><b>0.2944</b></div>
 </div><p class="research-note">FID-T 是对 teacher 的距离，并非真实图像 FID；不要与 HPS 合成为单一分数。</p></figure>
+
 另一个 4B 末步感知监督对照：真实 FID 40.13→31.70，但 GenEval .774→.761。质量和条件执行并不总是同向，教师距离也不是实际质量的替代。
 
 **启示：** 固定轨迹、噪声和推理步数，先对比速度 anchor 与轨迹 anchor 的实际方向，再判断是否适合现有蒸馏目标；尚未验证蒸馏完成的权重。
@@ -38,6 +39,7 @@ description: "条件感知蒸馏、少步多样性与 ART 轨迹重放一致性�
 [论文](https://arxiv.org/html/2612.35006) · [代码](https://github.com/rayryz/imprint-learning) · [模型及训练 prompt](https://huggingface.co/rayryz/imprint-learning)
 
 <div class="research-flow" aria-label="方法流程"><div><strong>Teacher 样本</strong><small>吸引</small></div><span aria-hidden="true">→</span><div><strong>Student 样本</strong><small>排斥</small></div><span aria-hidden="true">→</span><div><strong>访问中间状态</strong><small>细化方向</small></div><span aria-hidden="true">→</span><div><strong>评估</strong><small>多样性、正确性、成本</small></div></div>
+
 SD3.5-M 512 分辨率、四步对照：
 
 | 方法 | Diversity LPIPS ↑ | GenEval ↑ | GPU-hours |
@@ -53,6 +55,7 @@ SD3.5-M 512 分辨率、四步对照：
 <div class="research-bar"><span>π-Flow</span><i style="--bar:65.50%"></i><b>0.655</b></div>
 <div class="research-bar"><span>Imprint</span><i style="--bar:71.10%"></i><b>0.711</b></div>
 </div><p class="research-note">此处 LPIPS 是不同生成样本之间的多样性，不是重建误差；不同方法训练预算不相等。</p></figure>
+
 完整方法 FID 15.08，删除 repulsion 后为 34.93；GenEval .685 vs .504。不可直接外推到 Klein ART 或把选步反传等同于全轨迹精确反传。
 
 ## 03 · 工程观察：ART replay 的 CFG 一致性

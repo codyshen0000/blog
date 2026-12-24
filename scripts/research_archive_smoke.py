@@ -52,6 +52,10 @@ def main():
     for url in paths:
         page = read(url)
         assert page.h1 == 1, (url, "heading")
+        if any(d.replace('-', '/') in url for d in FIXTURES):
+            minimum_tables = {'2026/12/11':4, '2026/12/18':2, '2026/12/21':1, '2026/12/22':2, '2026/12/23':2, '2026/12/24':2}
+            required = next(n for d, n in minimum_tables.items() if d in url)
+            assert page.tables >= required, (url, 'tables', page.tables, required)
         assert page.figures >= 1 and page.captions >= page.figures, (url, "figure/caption")
         assert any("arxiv.org/" in href for href in page.links), (url, "paper source link")
         print("PASS", url, f"figures={page.figures} tables={page.tables}")
