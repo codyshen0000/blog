@@ -1,10 +1,12 @@
 ---
-layout: post
+layout: research_editorial
 title: "生成模型研究精选 · 2026-12-22"
 date: 2026-12-22 08:25:00 +0800
 categories: [每日论文精选]
 tags: [强化学习, 图像编辑, DiT, VLM Judge]
 description: "局部互补偏好、多人编辑串扰及分模态 ART 工程进展。"
+highlights: [{"label":"GenEval Position","value":".65 → .78","detail":"RePair，Klein Base 9B，50 步候选。"},{"label":"跨实例泄漏","value":"29.6 → 5.8%","detail":"MIRAGE 盲评，越低越好。"},{"label":"感知画质","value":"7.113 → 6.670","detail":"MIRAGE 同论文自动评估有所下降。"}]
+hero_chart: {"title":"MIRAGE · 目标执行率 / %","max":100,"bars":[{"label":"Base","value":60.4,"display":"60.4%"},{"label":"MIRAGE","value":92.1,"display":"92.1%"}],"note":"越高越好；作者抽样人评，50 步 Klein Base 9B。","source":"https://arxiv.org/html/2604.05180v2"}
 ---
 
 本文为原期研究精选的公开归档，按原发布日期整理。数字为论文作者报告，未独立复现；不同任务、指标和算力预算不直接混比。

@@ -1,10 +1,12 @@
 ---
-layout: post
+layout: research_editorial
 title: "生成模型研究精选 · 2026-12-23"
 date: 2026-12-23 08:53:00 +0800
 categories: [每日论文精选]
 tags: [少步蒸馏, DiT, 强化学习, 图像编辑]
 description: "条件感知蒸馏、少步多样性与 ART 轨迹重放一致性。"
+highlights: [{"label":"四步 HPS","value":".3006 → .3200","detail":"ASCSD：CA+DM vs CA+Traj。"},{"label":"多样性 LPIPS","value":".641 → .711","detail":"Imprint vs DMD，同 prompt 不同样本。"},{"label":"Imprint 训练成本","value":"95.9 GPUh","detail":"与其他方法训练预算并不相同。"}]
+hero_chart: {"title":"Imprint · 多样性 LPIPS","max":1,"bars":[{"label":"DMD","value":0.641,"display":".641"},{"label":"DMD2","value":0.665,"display":".665"},{"label":"π-Flow","value":0.655,"display":".655"},{"label":"Imprint","value":0.711,"display":".711"}],"note":"同 prompt 的不同生成样本，越高越多样，不代表重建更精确。","source":"https://arxiv.org/abs/2612.35006"}
 ---
 
 本文为原期研究精选的公开归档，按原发布日期整理。数字为论文作者报告，未独立复现；不同任务、指标和算力预算不直接混比。

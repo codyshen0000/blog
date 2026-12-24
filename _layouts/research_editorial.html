@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} · Research Notes</title>
+<meta name="description" content="{{ page.description | default: '生成模型研究精选' | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/editorial-research-v1.css' | relative_url }}">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="{{ '/feed.xml' | relative_url }}">
+<script>(function(){var t=localStorage.getItem('researchTheme');if(t)document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body>
+<a class="er-skip" href="#reading">跳至正文</a>
+<header class="er-top">
+  <div class="er-shell er-nav">
+    <a class="er-brand" href="{{ '/research/' | relative_url }}"><span class="er-brand-mark" aria-hidden="true">R</span><span>Research Notes<small>生成模型研究精选</small></span></a>
+    <nav aria-label="网站导航"><a class="er-nav-current" href="{{ '/research/' | relative_url }}">全部精选</a><a href="{{ '/' | relative_url }}">博客</a><a href="https://codyshen0000.github.io/">个人主页</a><button type="button" id="er-theme" aria-label="切换亮暗主题">◐</button></nav>
+  </div>
+</header>
+<main id="reading" class="er-shell">
+{% if page.is_archive %}
+{{ content }}
+{% else %}
+  <section class="er-article-hero">
+    <div class="er-breadcrumb"><a href="{{ '/research/' | relative_url }}">← 研究归档</a><span> / </span><time datetime="{{page.date|date:'%Y-%m-%d'}}">{{page.date|date:'%Y.%m.%d'}}</time></div>
+    <p class="er-kicker">RESEARCH DIGEST <span>·</span> CURATED PAPER NOTES</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="er-lead">{{ page.description | escape }}</p>
+    <div class="er-tags">{% for tag in page.tags %}<span>{{tag|escape}}</span>{% endfor %}</div>
+  </section>
+  {% if page.hero_chart %}
+  <section class="er-dashboard" aria-label="本期关键数据">
+    <div class="er-metrics">
+      <p class="er-overline">本期先看这里</p>
+      {% for item in page.highlights %}
+      <div class="er-metric"><div class="er-metric-label">{{item.label|escape}}</div><strong>{{item.value|escape}}</strong><p>{{item.detail|escape}}</p></div>
+      {% endfor %}
+    </div>
+    <div class="er-hero-chart">
+      <p class="er-overline">KEY RESULT / 核心实验</p>
+      <h2>{{page.hero_chart.title|escape}}</h2>
+      {% for b in page.hero_chart.bars %}
+      {% assign width = b.value | times:100.0 | divided_by:page.hero_chart.max %}
+      <div class="er-measure"><div><span>{{b.label|escape}}</span><strong>{{b.display|escape}}</strong></div><div class="er-track"><i style="--bar:{{width}}%"></i></div></div>
+      {% endfor %}
+      <div class="er-chart-scale"><span>0</span><span>{{page.hero_chart.max}}</span></div>
+      <p class="research-note">{{page.hero_chart.note|escape}} <a href="{{page.hero_chart.source|escape}}">数据来源 ↗</a></p>
+    </div>
+  </section>
+  {% endif %}
+  <div class="er-reading-grid">
+    <article class="er-prose" id="article">{{ content }}</article>
+    <aside class="er-aside"><div class="er-toc"><p class="er-overline">ON THIS PAGE</p><h2>本文目录</h2><nav id="er-toc-list" aria-label="文章目录"></nav><hr><p>本栏目关注可验证的技术证据，报告值与复现实测分开呈现。</p><a href="{{ '/research/' | relative_url }}">浏览历期精选 →</a></div></aside>
+  </div>
+{% endif %}
+</main>
+<footer class="er-footer"><div class="er-shell"><strong>Research Notes</strong><p>图表标注原文来源、实验口径和限制；不将作者报告视为独立复现。</p><a href="{{ '/research/' | relative_url }}">研究归档</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a> · <a href="https://codyshen0000.github.io/">主页</a></div></footer>
+<script>
+(function(){var t=document.getElementById('er-theme');t.addEventListener('click',function(){var d=document.documentElement;var dark=d.dataset.theme==='dark'||(!d.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);d.dataset.theme=dark?'light':'dark';localStorage.setItem('researchTheme',d.dataset.theme);});var dest=document.getElementById('er-toc-list');if(dest){document.querySelectorAll('#article h2').forEach(function(h,i){if(!h.id)h.id='paper-'+(i+1);var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;dest.appendChild(a);});}})();
+</script>
+</body></html>

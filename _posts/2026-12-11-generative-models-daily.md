@@ -1,10 +1,12 @@
 ---
-layout: post
+layout: research_editorial
 title: "图像生成技术周报 · 2026-12-11"
 date: 2026-12-11 08:00:00 +0800
 categories: [每日论文精选]
 tags: [图像编辑, 少步蒸馏, DiT, 中文文字, 强化学习]
 description: "局部 latent 编辑、中文字监督、真实分布蒸馏和轻量化模型的证据对照。"
+highlights: [{"label":"局部编辑 · DiT 延迟","value":"2.244 → 0.792 s","detail":"Revelio；计时不包括整条链路。"},{"label":"中文覆盖率","value":"98.5 → 99.1%","detail":"TextFulfill；生成文字需独立核对。"},{"label":"八步 FID","value":"27.65 → 24.19","detail":"DaRo：Z-Image-Turbo 同报告对照。"}]
+hero_chart: {"title":"Revelio · DiT 延迟 / 秒","max":2.5,"bars":[{"label":"Klein 9B","value":2.244,"display":"2.244 s"},{"label":"Revelio","value":0.792,"display":"0.792 s"}],"note":"越低越好；相同任务，作者测得的 DiT 路径。","source":"https://arxiv.org/abs/2612.11698"}
 ---
 
 本文为原期研究精选的公开归档，按原发布日期整理。数字为论文作者报告，未独立复现；不同任务、指标和算力预算不直接混比。

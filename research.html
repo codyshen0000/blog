@@ -1,37 +1,55 @@
 ---
-layout: page
+layout: research_editorial
 title: 每日论文精选
+description: 每日精选生成模型领域具有实质技术价值的公开研究
 permalink: /research/
-prose: false
+is_archive: true
 ---
-{% assign issues = site.categories['每日论文精选'] | sort: 'date' | reverse %}
-<p class="research-archive-intro">围绕生成模型、图像与视频编辑、强化学习、少步蒸馏与评测，精选具有实质性技术价值的公开研究。每期关注方法、定量证据、复现条件、局限性及可执行的最小实验。未达到筛选标准的日期不发布。</p>
-<figure class="research-figure">
-  <figcaption><strong>归档概览 · {{ issues.size }} 期</strong></figcaption>
-  {% assign focus_tags = '图像编辑,视频生成,少步蒸馏,强化学习,DiT,VLM Judge,中文文字' | split: ',' %}
-  <div class="research-bars">
-  {% for tag in focus_tags %}
-    {% assign count = 0 %}
-    {% for issue in issues %}
-      {% if issue.tags contains tag %}{% assign count = count | plus: 1 %}{% endif %}
-    {% endfor %}
-    {% if issues.size > 0 %}
-    {% assign pct = count | times: 100.0 | divided_by: issues.size %}
-    <div class="research-bar"><span>{{ tag | escape }}</span><i style="--bar:{{ pct }}%"></i><b>{{ count }} / {{ issues.size }}</b></div>
-    {% endif %}
-  {% endfor %}
+{% assign issues = site.categories['每日论文精选'] | sort:'date' | reverse %}
+<section class="er-archive-hero">
+  <div>
+    <p class="er-kicker">RESEARCH NOTES / 公开研究笔记</p>
+    <h1>生成模型研究<span>每天只读真正值得读的论文。</span></h1>
+    <p class="er-lead">围绕图像与视频生成、强化学习、少步蒸馏和多模态评测。以真实实验、方法图解、开源状态和复现建议为核心，不堆砌论文标题。</p>
+    <div class="er-archive-stat"><strong>{{issues.size}}</strong><span>期已公开精选</span></div>
   </div>
-  <p class="research-note">按文章标签计数，单期可属于多个方向，因此各项不是互斥占比。横条以归档总期数作分母；仅展示实际归档的分类，不代表学术界论文总量。</p>
-</figure>
-<ol class="research-archive-list">
-  {% for post in issues %}
-    <li class="research-archive-card">
-      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y-%m-%d' }}</time>
-      <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
-      {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
-      {% if post.tags.size > 0 %}
-        <div class="blog-tag-row">{% for tag in post.tags %}<span class="ds-tag">{{ tag | escape }}</span>{% endfor %}</div>
-      {% endif %}
-    </li>
-  {% endfor %}
-</ol>
+  <figure class="er-topic-chart research-figure">
+    <p class="er-overline">RESEARCH MAP</p>
+    <figcaption><strong>研究方向分布</strong></figcaption>
+    {% assign focus_tags = '图像编辑,视频生成,少步蒸馏,强化学习,DiT,VLM Judge,中文文字' | split: ',' %}
+    <div class="research-bars">
+    {% for tag in focus_tags %}
+      {% assign count=0 %}{% for issue in issues %}{% if issue.tags contains tag %}{% assign count=count|plus:1 %}{% endif %}{% endfor %}
+      {% if issues.size > 0 %}{% assign pct=count|times:100.0|divided_by:issues.size %}
+      <div class="research-bar"><span>{{tag|escape}}</span><i style="--bar:{{pct}}%"></i><b>{{count}} / {{issues.size}}</b></div>{% endif %}
+    {% endfor %}
+    </div>
+    <p class="research-note">分母为全部精选期数，标签可重叠；不代表全网论文分布。</p>
+  </figure>
+</section>
+<div class="er-issue-heading"><h2>研究精选</h2><p>按原发布日期倒序归档 · 宁缺毋滥</p></div>
+<div class="er-issue-grid">
+{% for post in issues %}
+<article class="er-issue-card research-archive-card{% if forloop.first %} featured{% endif %}">
+  <div>
+    <time datetime="{{post.date|date:'%Y-%m-%d'}}">{{post.date|date:'%Y.%m.%d'}}{% if forloop.first %} · 最新一期{% endif %}</time>
+    <h2><a href="{{post.url|relative_url}}">{{post.title|escape}}</a></h2>
+    <p class="er-card-description">{{post.description|escape}}</p>
+    <div class="er-tags">{% for tag in post.tags limit:5 %}<span>{{tag|escape}}</span>{% endfor %}</div>
+    <a class="er-card-link" href="{{post.url|relative_url}}">阅读全文与实验对照 →</a>
+  </div>
+  {% if post.hero_chart %}
+  <div class="er-card-snapshot">
+    <p class="er-overline">本期实验速览</p>
+    <h3>{{post.hero_chart.title|escape}}</h3>
+    {% for b in post.hero_chart.bars %}
+    {% assign width=b.value|times:100.0|divided_by:post.hero_chart.max %}
+    <div class="er-measure"><div><span>{{b.label|escape}}</span><strong>{{b.display|escape}}</strong></div><div class="er-track"><i style="--bar:{{width}}%"></i></div></div>
+    {% endfor %}
+    <div class="er-chart-scale"><span>0</span><span>{{post.hero_chart.max}}</span></div>
+    <p class="research-note">{{post.hero_chart.note|escape}}</p>
+  </div>
+  {% endif %}
+</article>
+{% endfor %}
+</div>

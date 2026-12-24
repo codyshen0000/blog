@@ -1,10 +1,12 @@
 ---
-layout: post
+layout: research_editorial
 title: "生成模型研究精选 · 2026-12-24"
 date: 2026-12-24 15:40:00 +0800
 categories: [每日论文精选]
 tags: [DiT, 图像编辑, 少步蒸馏, 视频生成, 强化学习]
 description: "显式空间对应、参考强度、少步蒸馏、视频主体重现及 ART 工程观察。"
+highlights: [{"label":"点对应 PCK@1%","value":"52.16 → 23.74%","detail":"PointEdit：只打乱配对编号，坐标保持不变。"},{"label":"DiT 延迟","value":"1.971 → 1.609 s","detail":"CacheFlow：同框架，无缓存 vs 加缓存。"},{"label":"多人 Multi-ID","value":"27.9 → 34.3","detail":"FaceRoute，无序匹配，不证明槽位正确。"}]
+hero_chart: {"title":"CacheFlow · DiT 延迟 / 秒","max":2,"bars":[{"label":"无缓存","value":1.971,"display":"1.971 s"},{"label":"CacheFlow-Fast","value":1.609,"display":"1.609 s"}],"note":"相同 Qwen-Image-Edit 框架，越低越好；不是端到端时延。","source":"https://arxiv.org/abs/2612.38695"}
 ---
 
 本期合并当天上午与下午的精选，关注明确的空间对应、少步模型的质量与推理成本，以及视频中主体离开画面后的连续性。以下实验数字均来自论文作者报告，尚未独立复现；不把未发布的代码或权重视为可运行资源。

@@ -1,10 +1,12 @@
 ---
-layout: post
+layout: research_editorial
 title: "生成模型研究精选 · 2026-12-21"
 date: 2026-12-21 08:00:00 +0800
 categories: [每日论文精选]
 tags: [强化学习, 视频生成, DiffusionART, DiffusionNFT, Flow-GRPO, DMD]
 description: "从梯度响应理解扩散强化学习，以及时空密集奖励的实际实验。"
+highlights: [{"label":"跨 prefix 状态波动","value":"0.365 → 0.518","detail":"第 1→8 步，GenEval 重采样。"},{"label":"动作相关波动","value":"0.454 → 0.171","detail":"相同实验，高噪声阶段动作影响更大。"},{"label":"DMD 人评胜率","value":"59.4%","detail":"DenseReward 时空变体 vs 原方法。"}]
+hero_chart: {"title":"DenseReward · 总体人评胜率 / %","max":100,"bars":[{"label":"DPO","value":66.3,"display":"66.3%"},{"label":"DiffusionNFT","value":56.9,"display":"56.9%"},{"label":"DMD","value":59.4,"display":"59.4%"}],"note":"相对各自原方法；不同方法的胜率不能当作绝对质量排名。","source":"https://arxiv.org/abs/2612.26930"}
 ---
 
 本期是 12 月 21 日研究精选的公开归档。仅整理公开论文；以下数值来自作者，未作独立复现。

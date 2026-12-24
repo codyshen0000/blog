@@ -1,10 +1,12 @@
 ---
-layout: post
+layout: research_editorial
 title: "图像生成技术周报 · 2026-12-18"
 date: 2026-12-18 08:35:00 +0800
 categories: [每日论文精选]
 tags: [图像编辑, 少步蒸馏, DiT, 中文文字, 强化学习, VLM Judge]
 description: "VAE 表征、区域 credit、专家 OPD 融合与双向少步蒸馏。"
+highlights: [{"label":"文字生成 exact","value":"13.9% → 46.5%","detail":"NoLA-VAE；约 0.66B 生成器。"},{"label":"四步 FID","value":"27.61 → 25.39","detail":"MeanFlow 与 JBiFM 的 SD3-Medium 对照。"},{"label":"重建 PSNR","value":"15.08 → 20.10 dB","detail":"四步反演 + 四步重建，非端到端生图。"}]
+hero_chart: {"title":"四步蒸馏 · COCO5K FID","max":32,"bars":[{"label":"MeanFlow","value":27.61,"display":"27.61"},{"label":"BiFM","value":26.34,"display":"26.34"},{"label":"JBiFM","value":25.39,"display":"25.39"}],"note":"越低越好；SD3-Medium LoRA，作者报告。","source":"https://arxiv.org/abs/2612.18933"}
 ---
 
 本文为原期研究精选的公开归档，按原发布日期整理。数字为论文作者报告，未独立复现；不同任务、指标和算力预算不直接混比。
