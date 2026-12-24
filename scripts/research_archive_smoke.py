@@ -37,7 +37,7 @@ def main():
     for u in paths:
         p=read(u)
         assert p.h1==1 and p.tables>=1 and p.sources>=1,(u,"article evidence",p.tables,p.sources)
-        assert p.original+p.figurelinks>=1,(u,"original paper figures")
+        assert p.original>=1,(u,"directly displayed original paper figures")
         assert p.captions>=p.figures,(u,"caption")
         assert any("arxiv.org/" in h for h in p.links),u
         print("PASS",u,f"original_figures={p.original} original_links={p.figurelinks} tables={p.tables}")

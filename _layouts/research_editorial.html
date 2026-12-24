@@ -49,7 +49,7 @@
     </div>
   </section>
   {% endif %}
-  {% if page.figures_only %}<div class="er-gallery-guide"><span>原论文图 · 实验表 · 点击原图放大</span><span>无转载许可的图片提供原图直链。数值均来自作者报告。</span></div><nav id="er-toc-list" class="er-gallery-toc" aria-label="论文目录"></nav>{% endif %}
+  {% if page.figures_only %}<div class="er-gallery-guide"><span>原论文图 · 实验表 · 点击原图放大</span><span>原作者图源直显 · 数值均来自作者报告。</span></div><nav id="er-toc-list" class="er-gallery-toc" aria-label="论文目录"></nav>{% endif %}
   <div class="er-reading-grid{% if page.figures_only %} er-gallery-grid{% endif %}">
     <article class="er-prose" id="article">{{ content }}</article>
     {% unless page.figures_only %}<aside class="er-aside"><div class="er-toc"><p class="er-overline">ON THIS PAGE</p><h2>本文目录</h2><nav id="er-toc-list" aria-label="文章目录"></nav><hr><p>本栏目关注可验证的技术证据，报告值与复现实测分开呈现。</p><a href="{{ '/research/' | relative_url }}">浏览历期精选 →</a></div></aside>{% endunless %}

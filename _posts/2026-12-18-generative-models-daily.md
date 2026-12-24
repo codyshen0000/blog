@@ -8,14 +8,14 @@ description: "VAE 表征、区域 credit、专家 OPD 融合与双向少步蒸�
 highlights: [{"label":"文字生成 exact","value":"13.9% → 46.5%","detail":"NoLA-VAE；约 0.66B 生成器。"},{"label":"四步 FID","value":"27.61 → 25.39","detail":"MeanFlow 与 JBiFM 的 SD3-Medium 对照。"},{"label":"重建 PSNR","value":"15.08 → 20.10 dB","detail":"四步反演 + 四步重建，非端到端生图。"}]
 hero_chart: {"title":"四步蒸馏 · COCO5K FID","max":32,"bars":[{"label":"MeanFlow","value":27.61,"display":"27.61"},{"label":"BiFM","value":26.34,"display":"26.34"},{"label":"JBiFM","value":25.39,"display":"25.39"}],"note":"越低越好；SD3-Medium LoRA，作者报告。","source":"https://arxiv.org/abs/2612.18933"}
 figures_only: true
-cover_figure: {"url":"https://arxiv.org/html/2612.18134v1/C2C-method.png","number":"Fig. 1","label":"Critique-to-Credit · 局部信用分配","author":"Jicai Pan et al.","paper":"https://arxiv.org/abs/2612.18134"}
+cover_figure: {"url":"https://arxiv.org/html/2612.18134v1/C2C-method.png","number":"Fig. 1","label":"Critique-to-Credit · 局部信用分配","author":"Jicai Pan et al.","paper":"https://arxiv.org/abs/2612.18134","license":"CC BY 4.0"}
 ---
 
 ## NoLA-VAE · 表征与文字生成
 
 <div class="paper-source-links"><a href="https://arxiv.org/abs/2612.27231">论文原文 ↗</a></div>
 
-<div class="paper-figure-link"><a href="https://arxiv.org/html/2612.27231v1/webfig/f02.png" target="_blank" rel="noopener"><span>原论文图 · Fig. 2</span><strong>Noisy latent / 冻结 encoder ↗</strong></a></div>
+<figure class="paper-figure remote-paper-figure"><a href="https://arxiv.org/html/2612.27231v1/webfig/f02.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.27231v1/webfig/f02.png" alt="Fig. 2 · Noisy latent / 冻结 encoder" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 2 · Noisy latent / 冻结 encoder</strong><span>作者原图 · <a href="https://arxiv.org/abs/2612.27231">论文</a> · 原站直链</span></figcaption></figure>
 
 | 指标 | FLUX.2 VAE | NoLA |
 |---|---:|---:|
@@ -41,7 +41,7 @@ cover_figure: {"url":"https://arxiv.org/html/2612.18134v1/C2C-method.png","numbe
 
 <div class="paper-source-links"><a href="https://arxiv.org/abs/2612.18134">论文原文 ↗</a></div>
 
-<figure class="paper-figure"><a href="https://arxiv.org/html/2612.18134v1/C2C-method.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.18134v1/C2C-method.png" alt="Fig. 1 采样、critique 定位与局部优化" loading="lazy" decoding="async"></a><figcaption><strong>Fig. 1 · 采样、critique 定位与局部优化</strong><span>原图：Jicai Pan et al.，<a href="https://arxiv.org/abs/2612.18134">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
+<figure class="paper-figure"><a href="https://arxiv.org/html/2612.18134v1/C2C-method.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.18134v1/C2C-method.png" alt="Fig. 1 采样、critique 定位与局部优化" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 1 · 采样、critique 定位与局部优化</strong><span>原图：Jicai Pan et al.，<a href="https://arxiv.org/abs/2612.18134">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
 
 | 方法 | ImgEdit | GEdit-EN | GEdit-CN |
 |---|---:|---:|---:|
@@ -55,7 +55,7 @@ cover_figure: {"url":"https://arxiv.org/html/2612.18134v1/C2C-method.png","numbe
 
 <div class="paper-source-links"><a href="https://arxiv.org/abs/2612.18943">论文原文 ↗</a><a href="https://github.com/QwenLM/Qwen-Image-2.1">项目 / 代码 ↗</a></div>
 
-<figure class="paper-figure"><a href="https://arxiv.org/html/2612.18943v1/architecture_v3_1107.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.18943v1/architecture_v3_1107.png" alt="Fig. 4 架构与 Hybrid Causal Mask" loading="lazy" decoding="async"></a><figcaption><strong>Fig. 4 · 架构与 Hybrid Causal Mask</strong><span>原图：Shengming Yin et al. / Qwen-Image Team，<a href="https://arxiv.org/abs/2612.18943">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
+<figure class="paper-figure"><a href="https://arxiv.org/html/2612.18943v1/architecture_v3_1107.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.18943v1/architecture_v3_1107.png" alt="Fig. 4 架构与 Hybrid Causal Mask" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 4 · 架构与 Hybrid Causal Mask</strong><span>原图：Shengming Yin et al. / Qwen-Image Team，<a href="https://arxiv.org/abs/2612.18943">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
 
 | 配置 | 延迟 (s) |
 |---|---:|
@@ -69,9 +69,9 @@ cover_figure: {"url":"https://arxiv.org/html/2612.18134v1/C2C-method.png","numbe
 
 <div class="paper-source-links"><a href="https://arxiv.org/abs/2612.18933">论文原文 ↗</a><a href="https://github.com/krishnasrikard/Higher-Order-Bidirectional-Consistency">项目 / 代码 ↗</a></div>
 
-<figure class="paper-figure"><a href="https://arxiv.org/html/2612.18933v1/figures/method/method_diagram.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.18933v1/figures/method/method_diagram.png" alt="Fig. 3 双向区间速度与高阶一致性" loading="lazy" decoding="async"></a><figcaption><strong>Fig. 3 · 双向区间速度与高阶一致性</strong><span>原图：Krishna Srikar Durbha, Shashank Gupta, Alan C. Bovik，<a href="https://arxiv.org/abs/2612.18933">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
+<figure class="paper-figure"><a href="https://arxiv.org/html/2612.18933v1/figures/method/method_diagram.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.18933v1/figures/method/method_diagram.png" alt="Fig. 3 双向区间速度与高阶一致性" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 3 · 双向区间速度与高阶一致性</strong><span>原图：Krishna Srikar Durbha, Shashank Gupta, Alan C. Bovik，<a href="https://arxiv.org/abs/2612.18933">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
 
-<figure class="paper-figure"><a href="https://arxiv.org/html/2612.18933v1/figures/imagenet/reconstruction.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.18933v1/figures/imagenet/reconstruction.png" alt="Fig. 4b ImageNet 反演重建：规模与步数" loading="lazy" decoding="async"></a><figcaption><strong>Fig. 4b · ImageNet 反演重建：规模与步数</strong><span>原图：Krishna Srikar Durbha, Shashank Gupta, Alan C. Bovik，<a href="https://arxiv.org/abs/2612.18933">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
+<figure class="paper-figure"><a href="https://arxiv.org/html/2612.18933v1/figures/imagenet/reconstruction.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.18933v1/figures/imagenet/reconstruction.png" alt="Fig. 4b ImageNet 反演重建：规模与步数" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 4b · ImageNet 反演重建：规模与步数</strong><span>原图：Krishna Srikar Durbha, Shashank Gupta, Alan C. Bovik，<a href="https://arxiv.org/abs/2612.18933">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
 
 | 方法 | 1 NFE | 2 | 4 | 8 |
 |---|---:|---:|---:|---:|

@@ -8,16 +8,16 @@ description: "局部互补偏好、多人编辑串扰及分模态 ART 工程进�
 highlights: [{"label":"GenEval Position","value":".65 → .78","detail":"RePair，Klein Base 9B，50 步候选。"},{"label":"跨实例泄漏","value":"29.6 → 5.8%","detail":"MIRAGE 盲评，越低越好。"},{"label":"感知画质","value":"7.113 → 6.670","detail":"MIRAGE 同论文自动评估有所下降。"}]
 hero_chart: {"title":"MIRAGE · 目标执行率 / %","max":100,"bars":[{"label":"Base","value":60.4,"display":"60.4%"},{"label":"MIRAGE","value":92.1,"display":"92.1%"}],"note":"越高越好；作者抽样人评，50 步 Klein Base 9B。","source":"https://arxiv.org/html/2604.05180v2"}
 figures_only: true
-cover_figure: {"url":"https://arxiv.org/html/2612.24868v2/motivation.png","number":"Fig. 2","label":"RePair v2 · 互补局部偏好","author":"Junchao Yi et al.","paper":"https://arxiv.org/html/2612.24868v2"}
+cover_figure: {"url":"https://arxiv.org/html/2612.24868v2/motivation.png","number":"Fig. 2","label":"RePair v2 · 互补局部偏好","author":"Junchao Yi et al.","paper":"https://arxiv.org/html/2612.24868v2","license":"CC BY 4.0"}
 ---
 
 ## RePair v2 · 互补局部偏好
 
 <div class="paper-source-links"><a href="https://arxiv.org/html/2612.24868v2">论文原文 ↗</a><a href="https://github.com/Junc1i/RePair_page">项目 / 代码 ↗</a></div>
 
-<figure class="paper-figure"><a href="https://arxiv.org/html/2612.24868v2/motivation.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.24868v2/motivation.png" alt="Fig. 2 不同区域的相反偏好" loading="lazy" decoding="async"></a><figcaption><strong>Fig. 2 · 不同区域的相反偏好</strong><span>原图：Junchao Yi et al.，<a href="https://arxiv.org/html/2612.24868v2">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
+<figure class="paper-figure"><a href="https://arxiv.org/html/2612.24868v2/motivation.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.24868v2/motivation.png" alt="Fig. 2 不同区域的相反偏好" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 2 · 不同区域的相反偏好</strong><span>原图：Junchao Yi et al.，<a href="https://arxiv.org/html/2612.24868v2">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
 
-<figure class="paper-figure"><a href="https://arxiv.org/html/2612.24868v2/Figures/figure/overview.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.24868v2/Figures/figure/overview.png" alt="Fig. 4 区域 Flow-DPO 优化" loading="lazy" decoding="async"></a><figcaption><strong>Fig. 4 · 区域 Flow-DPO 优化</strong><span>原图：Junchao Yi et al.，<a href="https://arxiv.org/html/2612.24868v2">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
+<figure class="paper-figure"><a href="https://arxiv.org/html/2612.24868v2/Figures/figure/overview.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.24868v2/Figures/figure/overview.png" alt="Fig. 4 区域 Flow-DPO 优化" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 4 · 区域 Flow-DPO 优化</strong><span>原图：Junchao Yi et al.，<a href="https://arxiv.org/html/2612.24868v2">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
 
 | Klein Base 9B | Base | Vanilla DPO | RePair |
 |---|---:|---:|---:|
@@ -30,9 +30,9 @@ cover_figure: {"url":"https://arxiv.org/html/2612.24868v2/motivation.png","numbe
 
 <div class="paper-source-links"><a href="https://arxiv.org/html/2604.05180v2">论文原文 ↗</a><a href="https://github.com/ZiqianLiu666/MIRAGE">项目 / 代码 ↗</a></div>
 
-<div class="paper-figure-link"><a href="https://arxiv.org/html/2604.05180v2/overview.png" target="_blank" rel="noopener"><span>原论文图 · Fig. 3</span><strong>区域并行去噪与融合（含第三方影像） ↗</strong></a></div>
+<figure class="paper-figure remote-paper-figure"><a href="https://arxiv.org/html/2604.05180v2/overview.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2604.05180v2/overview.png" alt="Fig. 3 · 区域并行去噪与融合（含第三方影像）" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 3 · 区域并行去噪与融合（含第三方影像）</strong><span>作者原图 · <a href="https://arxiv.org/html/2604.05180v2">论文</a> · 原站直链</span></figcaption></figure>
 
-<div class="paper-figure-link"><a href="https://arxiv.org/html/2604.05180v2#S5.SS3" target="_blank" rel="noopener"><span>原论文图 · Fig. 4</span><strong>拥挤场景定性对照 ↗</strong></a></div>
+<figure class="paper-figure remote-paper-figure"><a href="https://arxiv.org/html/2604.05180v2/mybench_qualitative.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2604.05180v2/mybench_qualitative.png" alt="Fig. 4 · 拥挤场景定性对照" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 4 · 拥挤场景定性对照</strong><span>作者原图 · <a href="https://arxiv.org/html/2604.05180v2">论文</a> · 原站直链</span></figcaption></figure>
 
 | 自动评估 | Base | MIRAGE |
 |---|---:|---:|

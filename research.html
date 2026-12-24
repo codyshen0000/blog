@@ -39,7 +39,7 @@ is_archive: true
     <a class="er-card-link" href="{{post.url|relative_url}}">查看论文原图与实验表 →</a>
   </div>
   {% if post.cover_figure %}
-  <figure class="er-card-paper"><a href="{{post.url|relative_url}}"><img src="{{post.cover_figure.url|escape}}" alt="{{post.cover_figure.label|escape}}" loading="lazy" decoding="async"></a><figcaption>{{post.cover_figure.label|escape}} · {{post.cover_figure.number|escape}} / {{post.cover_figure.author|escape}} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+  <figure class="er-card-paper"><a href="{{post.url|relative_url}}"><img src="{{post.cover_figure.url|escape}}" alt="{{post.cover_figure.label|escape}}" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption>{{post.cover_figure.label|escape}} · {{post.cover_figure.number|escape}} / {{post.cover_figure.author|escape}} · {% if post.cover_figure.license == "CC BY 4.0" %}<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% else %}<a href="{{post.cover_figure.paper|escape}}">作者原站直链</a>{% endif %}</figcaption></figure>
   {% elsif post.hero_chart %}
   <div class="er-card-snapshot">
     <p class="er-overline">本期实验速览</p>

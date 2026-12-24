@@ -8,15 +8,16 @@ description: "显式空间对应、参考强度、少步蒸馏、视频主体重
 highlights: [{"label":"点对应 PCK@1%","value":"52.16 → 23.74%","detail":"PointEdit：只打乱配对编号，坐标保持不变。"},{"label":"DiT 延迟","value":"1.971 → 1.609 s","detail":"CacheFlow：同框架，无缓存 vs 加缓存。"},{"label":"多人 Multi-ID","value":"27.9 → 34.3","detail":"FaceRoute，无序匹配，不证明槽位正确。"}]
 hero_chart: {"title":"CacheFlow · DiT 延迟 / 秒","max":2,"bars":[{"label":"无缓存","value":1.971,"display":"1.971 s"},{"label":"CacheFlow-Fast","value":1.609,"display":"1.609 s"}],"note":"相同 Qwen-Image-Edit 框架，越低越好；不是端到端时延。","source":"https://arxiv.org/abs/2612.38695"}
 figures_only: true
+cover_figure: {"url":"https://arxiv.org/html/2612.37707v1/figure2.png","number":"Fig. 2","label":"ReentryMem · 主体重现","author":"ReentryMem 作者","paper":"https://arxiv.org/abs/2612.37707","license":"remote"}
 ---
 
 ## PointEdit · 显式点对应
 
 <div class="paper-source-links"><a href="https://arxiv.org/abs/2612.35856">论文原文 ↗</a><a href="https://wyhlovecpp.github.io/PointEdit-Project-Page/">项目 / 代码 ↗</a></div>
 
-<div class="paper-figure-link"><a href="https://arxiv.org/html/2612.35856v1/model_overview.png" target="_blank" rel="noopener"><span>原论文图 · Fig. 2</span><strong>配对 Point RoPE ↗</strong></a></div>
+<figure class="paper-figure remote-paper-figure"><a href="https://arxiv.org/html/2612.35856v1/model_overview.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.35856v1/model_overview.png" alt="Fig. 2 · 配对 Point RoPE" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 2 · 配对 Point RoPE</strong><span>作者原图 · <a href="https://arxiv.org/abs/2612.35856">论文</a> · 原站直链</span></figcaption></figure>
 
-<div class="paper-figure-link"><a href="https://arxiv.org/html/2612.35856v1/compare_real.png" target="_blank" rel="noopener"><span>原论文图 · Fig. 4</span><strong>真实图像编辑对照 ↗</strong></a></div>
+<figure class="paper-figure remote-paper-figure"><a href="https://arxiv.org/html/2612.35856v1/compare_real.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.35856v1/compare_real.png" alt="Fig. 4 · 真实图像编辑对照" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 4 · 真实图像编辑对照</strong><span>作者原图 · <a href="https://arxiv.org/abs/2612.35856">论文</a> · 原站直链</span></figcaption></figure>
 
 | 控制试验 | PCK@1% |
 |---|---:|
@@ -37,9 +38,9 @@ figures_only: true
 
 <div class="paper-source-links"><a href="https://arxiv.org/abs/2612.38695">论文原文 ↗</a></div>
 
-<div class="paper-figure-link"><a href="https://arxiv.org/html/2612.38695v1/method.drawio.png" target="_blank" rel="noopener"><span>原论文图 · Fig. 2</span><strong>频域蒸馏＋学习式缓存 ↗</strong></a></div>
+<figure class="paper-figure remote-paper-figure"><a href="https://arxiv.org/html/2612.38695v1/method.drawio.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.38695v1/method.drawio.png" alt="Fig. 2 · 频域蒸馏＋学习式缓存" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 2 · 频域蒸馏＋学习式缓存</strong><span>作者原图 · <a href="https://arxiv.org/abs/2612.38695">论文</a> · 原站直链</span></figcaption></figure>
 
-<div class="paper-figure-link"><a href="https://arxiv.org/html/2612.38695v1/edit.drawio.png" target="_blank" rel="noopener"><span>原论文图 · Fig. 5</span><strong>图像编辑结果 ↗</strong></a></div>
+<figure class="paper-figure remote-paper-figure"><a href="https://arxiv.org/html/2612.38695v1/edit.drawio.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.38695v1/edit.drawio.png" alt="Fig. 5 · 图像编辑结果" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 5 · 图像编辑结果</strong><span>作者原图 · <a href="https://arxiv.org/abs/2612.38695">论文</a> · 原站直链</span></figcaption></figure>
 
 | 配置 | DiT 延迟 | GEdit-CN Overall |
 |---|---:|---:|
@@ -58,9 +59,9 @@ figures_only: true
 
 <div class="paper-source-links"><a href="https://arxiv.org/abs/2612.37707">论文原文 ↗</a><a href="https://github.com/LynnReal-AI/ReentryMem">项目 / 代码 ↗</a></div>
 
-<div class="paper-figure-link"><a href="https://arxiv.org/html/2612.37707v1/figure2.png" target="_blank" rel="noopener"><span>原论文图 · Fig. 2</span><strong>Cross-attention、加权监督、局部 re-noise ↗</strong></a></div>
+<figure class="paper-figure remote-paper-figure"><a href="https://arxiv.org/html/2612.37707v1/figure2.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.37707v1/figure2.png" alt="Fig. 2 · Cross-attention、加权监督、局部 re-noise" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 2 · Cross-attention、加权监督、局部 re-noise</strong><span>作者原图 · <a href="https://arxiv.org/abs/2612.37707">论文</a> · 原站直链</span></figcaption></figure>
 
-<div class="paper-figure-link"><a href="https://arxiv.org/html/2612.37707v1/figure3a.png" target="_blank" rel="noopener"><span>原论文图 · Fig. 4</span><strong>主体重现对比 ↗</strong></a></div>
+<figure class="paper-figure remote-paper-figure"><a href="https://arxiv.org/html/2612.37707v1/figure3a.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.37707v1/figure3a.png" alt="Fig. 4 · 主体重现对比" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 4 · 主体重现对比</strong><span>作者原图 · <a href="https://arxiv.org/abs/2612.37707">论文</a> · 原站直链</span></figcaption></figure>
 
 | 指标 | Euler | Localized |
 |---|---:|---:|
@@ -74,9 +75,9 @@ figures_only: true
 
 <div class="paper-source-links"><a href="https://arxiv.org/abs/2612.30379">论文原文 ↗</a></div>
 
-<div class="paper-figure-link"><a href="https://arxiv.org/html/2612.30379v1/fig2_faceroute_color.png" target="_blank" rel="noopener"><span>原论文图 · Fig. 2</span><strong>Face-key attention bias ↗</strong></a></div>
+<figure class="paper-figure remote-paper-figure"><a href="https://arxiv.org/html/2612.30379v1/fig2_faceroute_color.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.30379v1/fig2_faceroute_color.png" alt="Fig. 2 · Face-key attention bias" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 2 · Face-key attention bias</strong><span>作者原图 · <a href="https://arxiv.org/abs/2612.30379">论文</a> · 原站直链</span></figcaption></figure>
 
-<div class="paper-figure-link"><a href="https://arxiv.org/html/2612.30379v1/fig_xversebench_first5_comparison.png" target="_blank" rel="noopener"><span>原论文图 · Fig. 6</span><strong>Klein 9B 40步结果 ↗</strong></a></div>
+<figure class="paper-figure remote-paper-figure"><a href="https://arxiv.org/html/2612.30379v1/fig_xversebench_first5_comparison.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.30379v1/fig_xversebench_first5_comparison.png" alt="Fig. 6 · Klein 9B 40步结果" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 6 · Klein 9B 40步结果</strong><span>作者原图 · <a href="https://arxiv.org/abs/2612.30379">论文</a> · 原站直链</span></figcaption></figure>
 
 | 配置 | 未见照片 ID ↑ | 参考图 ID ↑ | 参考偏好指标 ↓ |
 |---|---:|---:|---:|

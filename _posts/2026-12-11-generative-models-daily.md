@@ -8,14 +8,14 @@ description: "局部 latent 编辑、中文字监督、真实分布蒸馏和轻�
 highlights: [{"label":"局部编辑 · DiT 延迟","value":"2.244 → 0.792 s","detail":"Revelio；计时不包括整条链路。"},{"label":"中文覆盖率","value":"98.5 → 99.1%","detail":"TextFulfill；生成文字需独立核对。"},{"label":"八步 FID","value":"27.65 → 24.19","detail":"DaRo：Z-Image-Turbo 同报告对照。"}]
 hero_chart: {"title":"Revelio · DiT 延迟 / 秒","max":2.5,"bars":[{"label":"Klein 9B","value":2.244,"display":"2.244 s"},{"label":"Revelio","value":0.792,"display":"0.792 s"}],"note":"越低越好；相同任务，作者测得的 DiT 路径。","source":"https://arxiv.org/abs/2612.11698"}
 figures_only: true
-cover_figure: {"url":"https://arxiv.org/html/2612.11698v1/method.png","number":"Fig. 3","label":"Revelio · 局部 Latent 编辑","author":"Chih-Hao Lin et al.","paper":"https://arxiv.org/abs/2612.11698"}
+cover_figure: {"url":"https://arxiv.org/html/2612.11698v1/method.png","number":"Fig. 3","label":"Revelio · 局部 Latent 编辑","author":"Chih-Hao Lin et al.","paper":"https://arxiv.org/abs/2612.11698","license":"CC BY 4.0"}
 ---
 
 ## Revelio · 局部 Latent 编辑
 
 <div class="paper-source-links"><a href="https://arxiv.org/abs/2612.11698">论文原文 ↗</a><a href="https://github.com/chih-hao-lin/revelio">项目 / 代码 ↗</a></div>
 
-<figure class="paper-figure"><a href="https://arxiv.org/html/2612.11698v1/method.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.11698v1/method.png" alt="Fig. 3 预测编辑区域 → 稀疏更新 → 保护区复制" loading="lazy" decoding="async"></a><figcaption><strong>Fig. 3 · 预测编辑区域 → 稀疏更新 → 保护区复制</strong><span>原图：Chih-Hao Lin et al.，<a href="https://arxiv.org/abs/2612.11698">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
+<figure class="paper-figure"><a href="https://arxiv.org/html/2612.11698v1/method.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.11698v1/method.png" alt="Fig. 3 预测编辑区域 → 稀疏更新 → 保护区复制" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 3 · 预测编辑区域 → 稀疏更新 → 保护区复制</strong><span>原图：Chih-Hao Lin et al.，<a href="https://arxiv.org/abs/2612.11698">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
 
 | 指标 | Klein 9B | Revelio |
 |---|---:|---:|
@@ -28,7 +28,7 @@ cover_figure: {"url":"https://arxiv.org/html/2612.11698v1/method.png","number":"
 
 <div class="paper-source-links"><a href="https://arxiv.org/abs/2612.05535">论文原文 ↗</a></div>
 
-<div class="paper-figure-link"><a href="https://arxiv.org/html/2612.05535v1/progressive_text_reward.png" target="_blank" rel="noopener"><span>原论文图 · Fig. 2</span><strong>OCR、唯一匹配、整图 reward ↗</strong></a></div>
+<figure class="paper-figure remote-paper-figure"><a href="https://arxiv.org/html/2612.05535v1/progressive_text_reward.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.05535v1/progressive_text_reward.png" alt="Fig. 2 · OCR、唯一匹配、整图 reward" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 2 · OCR、唯一匹配、整图 reward</strong><span>作者原图 · <a href="https://arxiv.org/abs/2612.05535">论文</a> · 原站直链</span></figcaption></figure>
 
 | 指标 | 对照 | TextFulfill |
 |---|---:|---:|
@@ -42,7 +42,7 @@ cover_figure: {"url":"https://arxiv.org/html/2612.11698v1/method.png","number":"
 
 <div class="paper-source-links"><a href="https://arxiv.org/abs/2612.05783">论文原文 ↗</a></div>
 
-<div class="paper-figure-link"><a href="https://arxiv.org/html/2612.05783v1/fig_rw.png" target="_blank" rel="noopener"><span>原论文图 · Fig. 2</span><strong>DMD / OPD / DaRo 监督对照 ↗</strong></a></div>
+<figure class="paper-figure remote-paper-figure"><a href="https://arxiv.org/html/2612.05783v1/fig_rw.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.05783v1/fig_rw.png" alt="Fig. 2 · DMD / OPD / DaRo 监督对照" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 2 · DMD / OPD / DaRo 监督对照</strong><span>作者原图 · <a href="https://arxiv.org/abs/2612.05783">论文</a> · 原站直链</span></figcaption></figure>
 
 | 方法 | FID ↓ | HPSv3 ↑ |
 |---|---:|---:|
@@ -63,7 +63,7 @@ cover_figure: {"url":"https://arxiv.org/html/2612.11698v1/method.png","number":"
 
 <div class="paper-source-links"><a href="https://arxiv.org/abs/2612.12225">论文原文 ↗</a><a href="https://echrao.github.io/DreamLite2/">项目 / 代码 ↗</a></div>
 
-<div class="paper-figure-link"><a href="https://arxiv.org/html/2612.12225v1/arch.png" target="_blank" rel="noopener"><span>原论文图 · Fig. 2</span><strong>Source-aware RoPE 与下采样分支 ↗</strong></a></div>
+<figure class="paper-figure remote-paper-figure"><a href="https://arxiv.org/html/2612.12225v1/arch.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.12225v1/arch.png" alt="Fig. 2 · Source-aware RoPE 与下采样分支" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 2 · Source-aware RoPE 与下采样分支</strong><span>作者原图 · <a href="https://arxiv.org/abs/2612.12225">论文</a> · 原站直链</span></figcaption></figure>
 
 | 方案 | GenEval | DPG | GEdit | ImgEdit |
 |---|---:|---:|---:|---:|
@@ -78,7 +78,7 @@ cover_figure: {"url":"https://arxiv.org/html/2612.11698v1/method.png","number":"
 
 <div class="paper-source-links"><a href="https://arxiv.org/abs/2612.12549">论文原文 ↗</a><a href="https://github.com/gudaochangsheng/WaDi">项目 / 代码 ↗</a></div>
 
-<figure class="paper-figure"><a href="https://arxiv.org/html/2612.12549v1/DKD-cropped1.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.12549v1/DKD-cropped1.png" alt="Fig. 5 LoRaD 及方向蒸馏" loading="lazy" decoding="async"></a><figcaption><strong>Fig. 5 · LoRaD 及方向蒸馏</strong><span>原图：Lei Wang et al.，<a href="https://arxiv.org/abs/2612.12549">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
+<figure class="paper-figure"><a href="https://arxiv.org/html/2612.12549v1/DKD-cropped1.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.12549v1/DKD-cropped1.png" alt="Fig. 5 LoRaD 及方向蒸馏" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 5 · LoRaD 及方向蒸馏</strong><span>原图：Lei Wang et al.，<a href="https://arxiv.org/abs/2612.12549">论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 未修改</span></figcaption></figure>
 
 | 方法 | 参数 (M) | FID ↓ |
 |---|---:|---:|
@@ -92,7 +92,7 @@ cover_figure: {"url":"https://arxiv.org/html/2612.11698v1/method.png","number":"
 
 <div class="paper-source-links"><a href="https://arxiv.org/abs/2612.12379">论文原文 ↗</a></div>
 
-<div class="paper-figure-link"><a href="https://arxiv.org/html/2612.12379v1/Fig1_new.png" target="_blank" rel="noopener"><span>原论文图 · Fig. 1</span><strong>数据生成与身份提示 ↗</strong></a></div>
+<figure class="paper-figure remote-paper-figure"><a href="https://arxiv.org/html/2612.12379v1/Fig1_new.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.12379v1/Fig1_new.png" alt="Fig. 1 · 数据生成与身份提示" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 1 · 数据生成与身份提示</strong><span>作者原图 · <a href="https://arxiv.org/abs/2612.12379">论文</a> · 原站直链</span></figcaption></figure>
 
 | 评测 | SPG | +IDPG |
 |---|---:|---:|

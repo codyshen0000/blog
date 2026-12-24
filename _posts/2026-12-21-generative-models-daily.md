@@ -8,13 +8,14 @@ description: "从梯度响应理解扩散强化学习，以及时空密集奖励
 highlights: [{"label":"跨 prefix 状态波动","value":"0.365 → 0.518","detail":"第 1→8 步，GenEval 重采样。"},{"label":"动作相关波动","value":"0.454 → 0.171","detail":"相同实验，高噪声阶段动作影响更大。"},{"label":"DMD 人评胜率","value":"59.4%","detail":"DenseReward 时空变体 vs 原方法。"}]
 hero_chart: {"title":"DenseReward · 总体人评胜率 / %","max":100,"bars":[{"label":"DPO","value":66.3,"display":"66.3%"},{"label":"DiffusionNFT","value":56.9,"display":"56.9%"},{"label":"DMD","value":59.4,"display":"59.4%"}],"note":"相对各自原方法；不同方法的胜率不能当作绝对质量排名。","source":"https://arxiv.org/abs/2612.26930"}
 figures_only: true
+cover_figure: {"url":"https://arxiv.org/html/2612.26930v1/teaser.png","number":"Fig. 1","label":"DenseReward · 时空密集奖励","author":"DenseReward 作者","paper":"https://arxiv.org/abs/2612.26930","license":"remote"}
 ---
 
 ## Supercharging Visual Generation · RL 梯度
 
 <div class="paper-source-links"><a href="https://arxiv.org/abs/2612.26994">论文原文 ↗</a><a href="https://github.com/vanzll/DiffusionART">项目 / 代码 ↗</a></div>
 
-<div class="paper-figure-link"><a href="https://arxiv.org/html/2612.26994v1#S4.SS1" target="_blank" rel="noopener"><span>原论文图 · Fig. 2</span><strong>梯度范数、时间步与固定 prefix 分支 ↗</strong></a></div>
+<figure class="paper-figure remote-paper-figure"><a href="https://vanzll.github.io/assets/blog/diffusion-rl/prefix_spread_compact.png" target="_blank" rel="noopener"><img src="https://vanzll.github.io/assets/blog/diffusion-rl/prefix_spread_compact.png" alt="作者解读 · Fig. 3 · 固定 prefix 分支" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>作者解读 · Fig. 3 · 固定 prefix 分支</strong><span><a href="https://arxiv.org/html/2612.26994v1#S4.SS1">原论文 Fig. 2</a> · 作者博客原图直链</span></figcaption></figure>
 
 | 方法（Table 2） | 单状态参数响应 P/F | 跨状态聚合保留率 |
 |---|---:|---:|
@@ -40,7 +41,7 @@ figures_only: true
 
 <div class="paper-source-links"><a href="https://arxiv.org/abs/2612.26930">论文原文 ↗</a><a href="https://github.com/xiahongchi/DenseReward">项目 / 代码 ↗</a></div>
 
-<div class="paper-figure-link"><a href="https://arxiv.org/html/2612.26930v1/teaser.png" target="_blank" rel="noopener"><span>原论文图 · Fig. 1</span><strong>密集时空奖励及对照结果 ↗</strong></a></div>
+<figure class="paper-figure remote-paper-figure"><a href="https://arxiv.org/html/2612.26930v1/teaser.png" target="_blank" rel="noopener"><img src="https://arxiv.org/html/2612.26930v1/teaser.png" alt="Fig. 1 · 密集时空奖励及对照结果" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="paper-image-fallback" hidden>暂时无法加载原图 · 点击查看</span></a><figcaption><strong>Fig. 1 · 密集时空奖励及对照结果</strong><span>作者原图 · <a href="https://arxiv.org/abs/2612.26930">论文</a> · 原站直链</span></figcaption></figure>
 
 | 方法 | vs 原方法 | vs 仅时间 |
 |---|---:|---:|
