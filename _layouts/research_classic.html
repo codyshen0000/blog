@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ page.title | escape }} · Research Notes</title>
+<meta name="description" content="生成模型研究 · 原版精读与互动图表">
+<link rel="stylesheet" href="{{ '/assets/css/editorial-research-gallery.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/research-classic.css' | relative_url }}">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script defer src="{{ '/assets/js/research-classic.js' | relative_url }}"></script></head>
+<body class="rr-page">
+<header class="rr-top"><a class="rr-brand" href="{{ '/research/' | relative_url }}">Research Notes</a><nav><a href="{{ '/research/' | relative_url }}">全部精选</a>{% if page.gallery_url %}<a href="{{ page.gallery_url | relative_url }}">原图速览</a>{% endif %}<button type="button" id="rr-theme" aria-label="切换主题">◐</button></nav></header>
+<div class="rr-shell"><aside class="rr-toc" aria-label="文章目录"><div>本期目录</div><nav id="rr-toc"></nav></aside>
+<main class="rr-reader" id="reading"><div class="rr-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y.%m.%d' }}</time><span>{% if page.research_memo %}研究规划 · 非论文快报{% else %}技术精读 · 完整版{% endif %}</span></div>
+<h1>{{ page.title | escape }}</h1><article class="rr-content">{{ content }}</article>
+<footer class="rr-footer">研究正文基于原版精选迁移；原论文图为作者图源直链，部分原生图表按公开数据重建。<a href="{{ '/research/' | relative_url }}">返回归档 ↑</a></footer></main></div></body></html>
