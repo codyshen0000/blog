@@ -3,7 +3,7 @@ layout: post
 title: "生成模型研究精选 · 2026-12-21"
 date: 2026-12-21 08:00:00 +0800
 categories: [每日论文精选]
-tags: [DiffusionART, DiffusionNFT, Flow-GRPO, DMD, Video]
+tags: [强化学习, 视频生成, DiffusionART, DiffusionNFT, Flow-GRPO, DMD]
 description: "从梯度响应理解扩散强化学习，以及时空密集奖励的实际实验。"
 ---
 
