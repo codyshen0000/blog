@@ -1,6 +1,6 @@
-title: 我的个人博客
-description: 记录与分享我的技术学习心得、项目经验和编程知识
-author: 博主
+title: 沈盛 · 技术博客
+description: 多模态生成与编辑、视觉计算和工程实践的研究笔记
+author: 沈盛
 email: codyshens@tju.edu.cn
 baseurl: "/blog" # 本地开发时为空，如果部署到GitHub项目页面而非用户页面，需要设置为"/项目名"
 url: "https://codyshen0000.github.io" # 请替换为您的实际GitHub用户名

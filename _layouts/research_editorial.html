@@ -6,16 +6,16 @@
 <title>{{ page.title | escape }} · Research Notes</title>
 <meta name="description" content="{{ page.description | default: '生成模型研究精选' | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/editorial-research-gallery.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/editorial-research-gallery.css' | relative_url }}?v=20261227">
 <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ '/feed.xml' | relative_url }}">
-<script>(function(){var t=localStorage.getItem('researchTheme');if(t)document.documentElement.dataset.theme=t;})();</script>
+<script>(function(){var t;try{t=localStorage.getItem('theme')||localStorage.getItem('researchTheme')||localStorage.getItem('research-classic-theme')}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;})();</script>
 </head>
 <body>
 <a class="er-skip" href="#reading">跳至正文</a>
 <header class="er-top">
   <div class="er-shell er-nav">
     <a class="er-brand" href="{{ '/research/' | relative_url }}"><span class="er-brand-mark" aria-hidden="true">R</span><span>Research Notes<small>生成模型研究精选</small></span></a>
-    <nav aria-label="网站导航"><a class="er-nav-current" href="{{ '/research/' | relative_url }}">全部精选</a><a href="{{ '/' | relative_url }}">博客</a><a href="https://codyshen0000.github.io/">个人主页</a><button type="button" id="er-theme" aria-label="切换亮暗主题">◐</button></nav>
+    <nav aria-label="网站导航"><a class="er-nav-current" href="{{ '/research/' | relative_url }}">全部精选</a><a href="{{ '/' | relative_url }}">博客</a><a class="er-nav-home" href="https://codyshen0000.github.io/">主页</a><button type="button" id="er-theme" aria-label="切换亮暗主题">◐</button></nav>
   </div>
 </header>
 <main id="reading" class="er-shell">
@@ -58,6 +58,6 @@
 </main>
 <footer class="er-footer"><div class="er-shell"><strong>Research Notes</strong><p>图表标注原文来源、实验口径和限制；不将作者报告视为独立复现。</p><a href="{{ '/research/' | relative_url }}">研究归档</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a> · <a href="https://codyshen0000.github.io/">主页</a></div></footer>
 <script>
-(function(){var t=document.getElementById('er-theme');t.addEventListener('click',function(){var d=document.documentElement;var dark=d.dataset.theme==='dark'||(!d.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);d.dataset.theme=dark?'light':'dark';localStorage.setItem('researchTheme',d.dataset.theme);});var dest=document.getElementById('er-toc-list');if(dest){document.querySelectorAll('#article h2').forEach(function(h,i){if(!h.id)h.id='paper-'+(i+1);var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;dest.appendChild(a);});}})();
+(function(){var t=document.getElementById('er-theme');var d=document.documentElement;t.setAttribute('aria-pressed',String(d.dataset.theme==='dark'||(!d.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches)));t.addEventListener('click',function(){var d=document.documentElement;var dark=d.dataset.theme==='dark'||(!d.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);d.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',d.dataset.theme);localStorage.setItem('researchTheme',d.dataset.theme);localStorage.setItem('research-classic-theme',d.dataset.theme)}catch(e){}t.setAttribute('aria-pressed',String(d.dataset.theme==='dark'));});var dest=document.getElementById('er-toc-list');if(dest){document.querySelectorAll('#article h2').forEach(function(h,i){if(!h.id)h.id='paper-'+(i+1);var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;dest.appendChild(a);});}})();
 </script>
 </body></html>

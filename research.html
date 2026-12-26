@@ -9,8 +9,8 @@ is_archive: true
 <section class="er-archive-hero">
   <div>
     <p class="er-kicker">RESEARCH NOTES / 公开研究笔记</p>
-    <h1>生成模型研究<span>每天只读真正值得读的论文。</span></h1>
-    <p class="er-lead">完整精读 · 方法图 · 交互图表</p>
+    <h1>生成模型研究<span>每日精选 · 技术精读</span></h1>
+    <p class="er-lead">原论文方法图 · 实验数据 · 可复验思路</p>
     <div class="er-archive-stat"><strong>{{issues.size}}</strong><span>期已公开精选</span></div>
   </div>
   <figure class="er-topic-chart research-figure">
@@ -28,9 +28,14 @@ is_archive: true
   </figure>
 </section>
 <div class="er-issue-heading"><h2>研究精选</h2><p>按原发布日期倒序归档 · 宁缺毋滥</p></div>
+<section class="er-filter" id="er-filter" hidden aria-label="筛选研究精选">
+  <div class="er-filter-row"><label class="er-filter-search"><span>搜索</span><input type="search" id="er-search" placeholder="标题、方向或日期" autocomplete="off"></label><p id="er-result-count" aria-live="polite"></p></div>
+  <div class="er-filter-tags" id="er-filter-tags" aria-label="研究方向"><button type="button" data-tag="" aria-pressed="true">全部</button>{% for tag in focus_tags %}<button type="button" data-tag="{{ tag | escape }}" aria-pressed="false">{{ tag | escape }}</button>{% endfor %}</div>
+</section>
+<p id="er-no-results" class="er-no-results" hidden>没有匹配的精选。试试其他关键词或选择全部方向。</p>
 <div class="er-issue-grid">
 {% for post in issues %}{% assign issue_date = post.date | date: '%Y-%m-%d' %}{% assign classic = site.pages | where: 'research_date', issue_date | first %}{% if classic %}{% assign read_url = classic.url %}{% else %}{% assign read_url = post.url %}{% endif %}
-<article class="er-issue-card research-archive-card{% if forloop.first %} featured{% endif %}">
+<article class="er-issue-card research-archive-card{% if forloop.first %} featured{% endif %}" data-tags="{{ post.tags | join: '|' | escape }}" data-date="{{ issue_date }}">
   <div>
     <time datetime="{{post.date|date:'%Y-%m-%d'}}">{{post.date|date:'%Y.%m.%d'}}{% if forloop.first %} · 最新一期{% endif %}</time>
     <h2><a href="{{read_url|relative_url}}">{{post.title|escape}}</a></h2>
@@ -55,4 +60,6 @@ is_archive: true
 </article>
 {% endfor %}
 </div>
-<section style="margin:36px 0;padding:22px;border-top:1px solid var(--hair)"><h2>研究规划</h2><p><a href="{{ '/research/2026-12-04/' | relative_url }}">2026.12.04 · 研发实验规划（原报告无核验新论文）</a></p></section>
+<section class="er-plan"><h2>研究规划</h2><p><a href="{{ '/research/2026-12-04/' | relative_url }}">2026.12.04 · 研发实验规划（原报告无核验新论文）</a></p></section>
+
+<script defer src="{{ '/assets/js/research-archive.js' | relative_url }}"></script>

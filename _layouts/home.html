@@ -31,11 +31,12 @@ layout: default
             {% endif %}
           </p>
           <h3 class="blog-post-title">
-            <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+            {% assign target_url = post.url %}{% if post.categories contains '每日论文精选' %}{% assign issue_date = post.date | date: '%Y-%m-%d' %}{% assign classic = site.pages | where: 'research_date', issue_date | first %}{% if classic %}{% assign target_url = classic.url %}{% endif %}{% endif %}
+            <a href="{{ target_url | relative_url }}">{{ post.title | escape }}</a>
           </h3>
           {% if site.show_excerpts %}
           <div class="blog-post-excerpt">
-            {{ post.excerpt }}
+            {% if post.categories contains '每日论文精选' %}<p>{{ post.description | default: '完整技术精读、原论文图与实验数据。' | escape }}</p>{% else %}{{ post.excerpt }}{% endif %}
           </div>
           {% endif %}
           {% if post.tags.size > 0 %}

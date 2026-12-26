@@ -1,0 +1,6 @@
+---
+layout: null
+permalink: /research-feed.json
+---
+{% assign issues = site.categories['每日论文精选'] | sort: 'date' | reverse %}
+{"issues":[{% for post in issues limit: 3 %}{% assign issue_date = post.date | date: '%Y-%m-%d' %}{% assign classic = site.pages | where: 'research_date', issue_date | first %}{% if classic %}{% assign read_url = classic.url %}{% else %}{% assign read_url = post.url %}{% endif %}{"date":{{ issue_date | jsonify }},"title":{{ post.title | jsonify }},"url":{{ read_url | relative_url | jsonify }},"tags":{{ post.tags | jsonify }},"cover":{% if post.cover_figure %}{"url":{{ post.cover_figure.url | jsonify }},"label":{{ post.cover_figure.label | jsonify }},"author":{{ post.cover_figure.author | jsonify }},"number":{{ post.cover_figure.number | jsonify }}}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
