@@ -1,0 +1,6 @@
+---
+layout: null
+permalink: /research-search.json
+---
+{%- assign issues = site.categories['每日论文精选'] | sort: 'date' | reverse -%}
+{"issues":[{% for post in issues %}{% assign issue_date = post.date | date: '%Y-%m-%d' %}{% assign classic = site.pages | where: 'research_date', issue_date | first %}{% if classic %}{% assign read_url = classic.url %}{% else %}{% assign read_url = post.url %}{% endif %}{% assign indexed_issue = site.data.research_index.issues[issue_date] %}{% capture facets %}{% include research-facets.html issue=post %}{% endcapture %}{% assign issue_facets=facets|strip|split:'|' %}{% capture keywords %}{{ post.description }} {{ post.cover_figure.paper }}{% endcapture %}{"date":{{ issue_date | jsonify }},"title":{{ post.title | jsonify }},"url":{{ read_url | relative_url | jsonify }},"tags":{{ post.tags | jsonify }},"facets":{{ issue_facets | jsonify }},"papers":[{% for paper in indexed_issue.papers %}{{paper|jsonify}}{% unless forloop.last %},{% endunless %}{% endfor %}{% if indexed_issue.papers.size > 0 and post.paper_keywords.size > 0 %},{% endif %}{% for paper in post.paper_keywords %}{{paper|jsonify}}{% unless forloop.last %},{% endunless %}{% endfor %}],"keywords":{{ keywords | strip | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}

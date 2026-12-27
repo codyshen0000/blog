@@ -9,13 +9,15 @@
 <link rel="stylesheet" href="{{ '/assets/css/editorial-research-gallery.css' | relative_url }}?v=20261227">
 <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ '/feed.xml' | relative_url }}">
 <script>(function(){var t;try{t=localStorage.getItem('theme')||localStorage.getItem('researchTheme')||localStorage.getItem('research-classic-theme')}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;})();</script>
+<link rel="stylesheet" href="/assets/quick-find.css?v=20261227b">
+<script defer src="/assets/quick-find.js?v=20261227b"></script>
 </head>
 <body>
 <a class="er-skip" href="#reading">跳至正文</a>
 <header class="er-top">
   <div class="er-shell er-nav">
     <a class="er-brand" href="{{ '/research/' | relative_url }}"><span class="er-brand-mark" aria-hidden="true">R</span><span>Research Notes<small>生成模型研究精选</small></span></a>
-    <nav aria-label="网站导航"><a class="er-nav-current" href="{{ '/research/' | relative_url }}">全部精选</a><a href="{{ '/' | relative_url }}">博客</a><a class="er-nav-home" href="https://codyshen0000.github.io/">主页</a><button type="button" id="er-theme" aria-label="切换亮暗主题">◐</button></nav>
+    <nav aria-label="网站导航"><a class="er-nav-current" href="{{ '/research/' | relative_url }}">全部精选</a><a href="{{ '/' | relative_url }}">博客</a><a class="er-nav-home" href="https://codyshen0000.github.io/">主页</a><button type="button" class="qf-trigger qf-icon" data-quick-find hidden aria-label="快速搜索 / Ctrl 或 Cmd+K" aria-keyshortcuts="Control+K Meta+K" title="快速搜索 / Ctrl 或 Cmd+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg></button><button type="button" id="er-theme" aria-label="切换亮暗主题">◐</button></nav>
   </div>
 </header>
 <main id="reading" class="er-shell">
