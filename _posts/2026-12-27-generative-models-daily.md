@@ -42,7 +42,7 @@ t_S=1000(1-\alpha),\quad \alpha\in[0.25,1].
 \]
 </div>
 
-这不是普通的推理时 CFG 调整：学生接受带噪结构与显式 timestep，teacher 始终读干净结构，按 \(\alpha\) 缩放结构 CFG 再训练学生。角色 embedding 区分外观参考（自由生成）与真正的首帧（续写）。结构/外观 token 不读取正在变化的目标 token，因此可一次编码、每个 chunk 缓存 K/V 并在四步中复用。
+这不是普通的推理时 CFG 调整：学生接受带噪结构与显式 timestep，teacher 始终读干净结构，按 <span class="rr-math-inline" markdown="0">&#92;(&#92;alpha&#92;)</span> 缩放结构 CFG 再训练学生。角色 embedding 区分外观参考（自由生成）与真正的首帧（续写）。结构/外观 token 不读取正在变化的目标 token，因此可一次编码、每个 chunk 缓存 K/V 并在四步中复用。
 
 <div class="rr-flow"><div class="rr-flow-row"><div>结构序列<br>换色训练 / α</div><span class="rr-flow-arrow">→</span><div>结构与外观<br>角色 + EchoRoPE</div><span class="rr-flow-arrow">→</span><div>4-step DiT<br>一次条件 K/V</div><span class="rr-flow-arrow">→</span><div>末层 hidden<br>26.7M 像素 decoder</div></div><p class="rr-note">机制概括；实际训练仍需原 3D VAE，推理才省去 VAE。</p></div>
 
@@ -168,7 +168,7 @@ WorldDraft 432 例，数据来自 Table 1、Fig. 2、§5.2；总体相同不意�
 
 <div class="rr-flow"><div class="rr-flow-row"><div>同 prompt 10 seeds<br>先走 1/4</div><span class="rr-flow-arrow">→</span><div>预测 clean x0<br>VAE + 图文特征</div><span class="rr-flow-arrow">→</span><div>冻结评分器<br>校准候选阈值</div><span class="rr-flow-arrow">→</span><div>少量 seed 完成<br>最终评分取最大</div></div><p class="rr-note">方法重绘；第一步 VAE 解码、embedding 及 scoring 仍有开销。</p></div>
 
-定义 \(T_K(X)\) 为一个 prompt 候选池中真实最终分数前 K 的集合，\(S_\gamma(X)\) 是随阈值扩大的 shortlist，校准在相互独立的完整候选池中避免把前 K 全部剪掉：
+定义 <span class="rr-math-inline" markdown="0">&#92;(T_K(X)&#92;)</span> 为一个 prompt 候选池中真实最终分数前 K 的集合，<span class="rr-math-inline" markdown="0">&#92;(S_&#92;gamma(X)&#92;)</span> 是随阈值扩大的 shortlist，校准在相互独立的完整候选池中避免把前 K 全部剪掉：
 
 <div class="rr-math">
 \[
