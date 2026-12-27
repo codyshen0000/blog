@@ -1,0 +1,145 @@
+{
+  "topics": [
+    {
+      "label": "图像编辑",
+      "aliases": [
+        "图像编辑",
+        "ImageEditing",
+        "ImageEdit"
+      ]
+    },
+    {
+      "label": "视频生成",
+      "aliases": [
+        "视频生成",
+        "VideoGeneration",
+        "VideoEditing"
+      ]
+    },
+    {
+      "label": "少步蒸馏",
+      "aliases": [
+        "少步蒸馏",
+        "FewStepDistillation",
+        "DMD",
+        "DMD2",
+        "OPD",
+        "D-OPSD",
+        "DOPSD"
+      ]
+    },
+    {
+      "label": "强化学习",
+      "aliases": [
+        "强化学习",
+        "RL",
+        "ART",
+        "DiffusionART",
+        "DiffusionNFT",
+        "Flow-GRPO",
+        "GRPO"
+      ]
+    },
+    {
+      "label": "DiT",
+      "aliases": [
+        "DiT",
+        "DiffusionTransformer"
+      ]
+    },
+    {
+      "label": "VLM Judge",
+      "aliases": [
+        "VLM Judge",
+        "VLMJudge",
+        "RewardModel"
+      ]
+    },
+    {
+      "label": "中文文字",
+      "aliases": [
+        "中文文字",
+        "ChineseText",
+        "ChineseGlyph",
+        "TextRendering"
+      ]
+    }
+  ],
+  "issues": {
+    "2026-12-11": {
+      "papers": [
+        "Revelio 2612.11698",
+        "TextFulfill 2612.05535",
+        "DaRo 2612.05783",
+        "DreamLite2 2612.12225",
+        "WaDi LoRaD 2612.12549",
+        "TIPS 2612.12379",
+        "Ideogram 4.6 Dev",
+        "SCoRE 2612.07901"
+      ],
+      "topics": [
+        "VLM Judge"
+      ]
+    },
+    "2026-12-18": {
+      "papers": [
+        "NoLA-VAE 2612.27231",
+        "Critique-to-Credit C2C 2612.18134",
+        "Qwen-Image-2.1 2612.18943",
+        "JBiFM 2612.18933",
+        "Velocity-Profile Rescheduling 2612.24199"
+      ]
+    },
+    "2026-12-21": {
+      "papers": [
+        "Supercharging Visual Generation 2612.26994",
+        "DiffusionART ART-Flash",
+        "DenseReward 2612.26930"
+      ]
+    },
+    "2026-12-22": {
+      "papers": [
+        "RePair v2 2612.24868v2",
+        "MIRAGE v2 2604.05180v2",
+        "DiffusionART ART PR #1106 verl-omni"
+      ]
+    },
+    "2026-12-23": {
+      "papers": [
+        "ASCSD 2612.35009",
+        "Imprint Learning 2612.35006",
+        "DiffusionART ART Replay PR #1106 verl-omni"
+      ]
+    },
+    "2026-12-24": {
+      "papers": [
+        "FaceRoute 2612.30379",
+        "DiffusionART ART PR #1106 verl-omni",
+        "ReentryMem 2612.37707",
+        "PointEdit 2612.35856",
+        "CacheFlow 2612.38695"
+      ]
+    },
+    "2026-12-25": {
+      "papers": [
+        "EditPace 2612.39266",
+        "CineRef 2612.39190",
+        "OASIS 2612.38465"
+      ]
+    },
+    "2026-12-26": {
+      "papers": [
+        "DRAFT DRAFT-R 2612.40975",
+        "DaCapo 2612.41409",
+        "DiffusionART ART PR #1106 verl-omni LTX-2.3"
+      ]
+    },
+    "2026-12-27": {
+      "papers": [
+        "PixRenderer 2612.41443",
+        "VidScribe v4 2609.36598v4",
+        "Efficient Filtering and Selection of Text-to-Image Diffusion Outputs with Conformal Guarantees Conformal Seed Selection 2612.41004"
+      ]
+    }
+  }
+}

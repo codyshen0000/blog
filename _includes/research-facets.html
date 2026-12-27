@@ -1,0 +1,14 @@
+{%- assign indexed_date = include.issue.date | date: '%Y-%m-%d' -%}
+{%- assign indexed_issue = site.data.research_index.issues[indexed_date] -%}
+{%- for candidate_topic in site.data.research_index.topics -%}
+  {%- assign matched_topic = false -%}
+  {%- if indexed_issue.topics contains candidate_topic.label or include.issue.research_topics contains candidate_topic.label -%}
+    {%- assign matched_topic = true -%}
+  {%- endif -%}
+  {%- for alias_tag in candidate_topic.aliases -%}
+    {%- if include.issue.tags contains alias_tag -%}
+      {%- assign matched_topic = true -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if matched_topic -%}{{ candidate_topic.label }}|{%- endif -%}
+{%- endfor -%}

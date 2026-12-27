@@ -16,26 +16,28 @@ is_archive: true
   <figure class="er-topic-chart research-figure">
     <p class="er-overline">RESEARCH MAP</p>
     <figcaption><strong>研究方向分布</strong></figcaption>
-    {% assign focus_tags = '图像编辑,视频生成,少步蒸馏,强化学习,DiT,VLM Judge,中文文字' | split: ',' %}
+    {% assign focus_topics = site.data.research_index.topics %}
     <div class="research-bars">
-    {% for tag in focus_tags %}
-      {% assign count=0 %}{% for issue in issues %}{% if issue.tags contains tag %}{% assign count=count|plus:1 %}{% endif %}{% endfor %}
+    {% for topic in focus_topics %}
+      {% assign count=0 %}{% for issue in issues %}{% capture facets %}{% include research-facets.html issue=issue %}{% endcapture %}{% assign issue_facets=facets|strip|split:'|' %}{% if issue_facets contains topic.label %}{% assign count=count|plus:1 %}{% endif %}{% endfor %}
       {% if issues.size > 0 %}{% assign pct=count|times:100.0|divided_by:issues.size %}
-      <div class="research-bar"><span>{{tag|escape}}</span><i style="--bar:{{pct}}%"></i><b>{{count}} / {{issues.size}}</b></div>{% endif %}
+      <div class="research-bar" data-facet="{{ topic.label | escape }}" data-count="{{ count }}"><span>{{topic.label|escape}}</span><i style="--bar:{{pct}}%"></i><b>{{count}} / {{issues.size}}</b></div>{% endif %}
     {% endfor %}
     </div>
-    <p class="research-note">分母为全部精选期数，标签可重叠；不代表全网论文分布。</p>
+    <p class="research-note">分母为全部精选期数，按同一研究方向归类，可重叠；不代表全网论文分布。</p>
   </figure>
 </section>
 <div class="er-issue-heading"><h2>研究精选</h2><p>按原发布日期倒序归档 · 宁缺毋滥</p></div>
 <section class="er-filter" id="er-filter" hidden aria-label="筛选研究精选">
-  <div class="er-filter-row"><label class="er-filter-search"><span>搜索</span><input type="search" id="er-search" placeholder="标题、方向或日期" autocomplete="off"></label><p id="er-result-count" aria-live="polite"></p></div>
-  <div class="er-filter-tags" id="er-filter-tags" aria-label="研究方向"><button type="button" data-tag="" aria-pressed="true">全部</button>{% for tag in focus_tags %}<button type="button" data-tag="{{ tag | escape }}" aria-pressed="false">{{ tag | escape }}</button>{% endfor %}</div>
+  <div class="er-filter-row"><label class="er-filter-search"><span>搜索</span><input type="search" id="er-search" placeholder="论文名、arXiv ID、方向或日期" autocomplete="off"></label><p id="er-result-count" aria-live="polite"></p></div>
+  <div class="er-filter-tags" id="er-filter-tags" aria-label="研究方向"><button type="button" data-tag="" aria-pressed="true">全部</button>{% for topic in focus_topics %}<button type="button" data-tag="{{ topic.label | escape }}" aria-pressed="false">{{ topic.label | escape }}</button>{% endfor %}</div>
 </section>
 <p id="er-no-results" class="er-no-results" hidden>没有匹配的精选。试试其他关键词或选择全部方向。</p>
 <div class="er-issue-grid">
 {% for post in issues %}{% assign issue_date = post.date | date: '%Y-%m-%d' %}{% assign classic = site.pages | where: 'research_date', issue_date | first %}{% if classic %}{% assign read_url = classic.url %}{% else %}{% assign read_url = post.url %}{% endif %}
-<article class="er-issue-card research-archive-card{% if forloop.first %} featured{% endif %}" data-tags="{{ post.tags | join: '|' | escape }}" data-date="{{ issue_date }}">
+{% assign indexed_issue = site.data.research_index.issues[issue_date] %}{% capture facets %}{% include research-facets.html issue=post %}{% endcapture %}
+{% capture keywords %}{{ indexed_issue.papers | join: ' ' }} {{ post.paper_keywords | join: ' ' }} {{ post.description }} {{ post.cover_figure.paper }}{% endcapture %}
+<article class="er-issue-card research-archive-card{% if forloop.first %} featured{% endif %}" data-tags="{{ post.tags | join: '|' | escape }}" data-facets="{{ facets | strip | escape }}" data-keywords="{{ keywords | strip | escape }}" data-date="{{ issue_date }}">
   <div>
     <time datetime="{{post.date|date:'%Y-%m-%d'}}">{{post.date|date:'%Y.%m.%d'}}{% if forloop.first %} · 最新一期{% endif %}</time>
     <h2><a href="{{read_url|relative_url}}">{{post.title|escape}}</a></h2>
@@ -62,4 +64,4 @@ is_archive: true
 </div>
 <section class="er-plan"><h2>研究规划</h2><p><a href="{{ '/research/2026-12-04/' | relative_url }}">2026.12.04 · 研发实验规划（原报告无核验新论文）</a></p></section>
 
-<script defer src="{{ '/assets/js/research-archive.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/research-archive.js' | relative_url | append: '?v=2' }}"></script>
