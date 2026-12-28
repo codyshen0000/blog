@@ -1,0 +1,14 @@
+/* Archive-only compact evidence preview; no changes to reader layout. */
+.er-issue-card .er-takeaways { margin:18px 0 22px; min-width:0; }
+.er-issue-card .er-takeaways h3 { font-size:14px; font-weight:700; color:var(--accent); letter-spacing:0; margin:0 0 8px; line-height:1.4; }
+.er-issue-card .er-takeaways ul { list-style:none; padding:0; margin:0; }
+.er-issue-card .er-takeaways li { padding:9px 0; border-top:1px solid var(--hair); font-size:15.5px; line-height:1.63; color:var(--muted); overflow-wrap:anywhere; }
+.er-issue-card .er-takeaways li:last-child { padding-bottom:0; }
+.er-issue-card .er-takeaways li strong { color:var(--ink); font-weight:700; margin-right:.45em; }
+.er-issue-card .er-takeaways li strong::after { content:"："; }
+.er-issue-card .er-takeaways li span { color:var(--muted); }
+.er-issue-card .er-card-description { white-space:normal; overflow-wrap:anywhere; }
+@media(max-width:680px) {
+  .er-issue-card .er-takeaways { margin:14px 0 18px; }
+  .er-issue-card .er-takeaways li { font-size:15px; padding:8px 0; }
+}

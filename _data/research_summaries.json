@@ -1,0 +1,138 @@
+{
+  "2026-12-11": [
+    {
+      "paper": "Revelio",
+      "note": "只更新待编辑 latent token；四步 Klein 9B 的 DiT 耗时从 2.244s 降至 0.792s，质量评分接近。"
+    },
+    {
+      "paper": "TextFulfill",
+      "note": "字符、字段和整图三级奖励；InfoGraphBench 中文整图完全正确率从 31.25% 提升到 37.5%。"
+    },
+    {
+      "paper": "DaRo",
+      "note": "无需 Teacher Velocity 的分布蒸馏；Qwen-Image-2.1 八步 FID 22.15→17.04，但 HPS 下降。"
+    }
+  ],
+  "2026-12-18": [
+    {
+      "paper": "NoLA-VAE",
+      "note": "在带噪 latent 中强化语义表征；相同生成器训练框架的 MARIO Word Accuracy 为 33.2%→65.8%。"
+    },
+    {
+      "paper": "Critique-to-Credit",
+      "note": "把 VLM 错误描述转为局部 RL Credit；Klein 9B 相对 Flow-GRPO 的 ImgEdit 4.01→4.05，提升有限。"
+    },
+    {
+      "paper": "Qwen-Image-2.1",
+      "note": "专项专家结合 OPD，混合因果 Attention 支持参考图 KV Cache；八参考图作者报告 6.70× 加速。"
+    }
+  ],
+  "2026-12-21": [
+    {
+      "paper": "Supercharging Visual Generation",
+      "note": "统一分析 GRPO、NFT 和 ART；重采样表明高噪声阶段动作影响更大，跨状态聚合可能抵消信号。"
+    },
+    {
+      "paper": "DenseReward",
+      "note": "将视频奖励拆成时空密集监督；相对原 DMD 的人评胜率为 59.4%，时序单独变体为 56.0%。"
+    }
+  ],
+  "2026-12-22": [
+    {
+      "paper": "RePair v2",
+      "note": "共享噪声构造局部偏好对，提取坏图中的正确信号；50 步 Klein 9B GenEval 从 0.83→0.87。"
+    },
+    {
+      "paper": "MIRAGE v2",
+      "note": "实例级编辑约束；目标执行 60.4%→92.1%，跨实例泄漏 29.6%→5.8%，但自动感知质量下降。"
+    },
+    {
+      "paper": "DiffusionART",
+      "note": "公开 PR 引入分模态 Covariance / Trust Mask；仅有短程代码验证，不能证明训练收敛。"
+    }
+  ],
+  "2026-12-23": [
+    {
+      "paper": "ASCSD",
+      "note": "用冻结教师轨迹或速度锚点约束 CA；四步 Klein Base 9B 的 HPSv2.1（CA+DM→CA+Traj）0.3006→0.3200。"
+    },
+    {
+      "paper": "Imprint Learning",
+      "note": "结合生成结果与局部梯度代理，四步 SD3.5-Medium 的 FID-30K 相对 DMD2 为 17.59→15.08；非等算力对照。"
+    },
+    {
+      "paper": "DiffusionART",
+      "note": "公开 PR 修复 rollout 与训练的 CFG 解析及 negative context 不一致，验证 replay 正确性。"
+    }
+  ],
+  "2026-12-24": [
+    {
+      "paper": "FaceRoute",
+      "note": "提高参考人脸 Attention 能提升 ID 相似，但也增加复制；复杂路由没有可靠突破权衡。"
+    },
+    {
+      "paper": "DiffusionART",
+      "note": "公开前 9 步训练分数总体上扬，仍须用固定集、独立评价分辨收益。"
+    },
+    {
+      "paper": "ReentryMem",
+      "note": "从 noisy latent 自定位主体；局部采样改善时序匹配 0.9231→0.9318，主体重现率反而下降。"
+    }
+  ],
+  "2026-12-25": [
+    {
+      "paper": "EditPace",
+      "note": "Klein 蒸馏 9B 从四步降到三步，44 张开发集上 1.42× 加速且 EditScore 等效；不是生产质量保证。"
+    },
+    {
+      "paper": "CineRef",
+      "note": "ID loss 可能放大人脸；引入 GT 局部内容约束与轨迹监督，双主体多镜头 FaceSim-Cur 0.1708→0.7225（累积模块）。"
+    },
+    {
+      "paper": "OASIS",
+      "note": "用评估维度的定义驱动 VLM Judge；21 个未见维度宏平均 SRCC 从仅图像的 0.487→0.823。"
+    }
+  ],
+  "2026-12-26": [
+    {
+      "paper": "DRAFT",
+      "note": "生成连续语义描述，再驱动图像生成；GenEval 默认评估 64.46→69.02，仍存在空间关系错误。"
+    },
+    {
+      "paper": "DaCapo",
+      "note": "角色锚点与历史条件分离，四步 DMD2 流水线在 8×H100、768p 达 27.3 FPS（非单卡）。"
+    },
+    {
+      "paper": "DiffusionART",
+      "note": "LTX-2.3 的 30 步固定 16 prompt 验证 combined 9.26→12.90；单次训练、无同配方基线。"
+    }
+  ],
+  "2026-12-27": [
+    {
+      "paper": "PixRenderer",
+      "note": "结构与外观解耦，末层直接解码像素；四步视频同骨干每 chunk 时延 4.30→2.06s，总分持平。"
+    },
+    {
+      "paper": "VidScribe v4",
+      "note": "在线 DiffusionNFT 提升 5B 视频文字内容 +23.3 个百分点，却使空间位置准确率下降 6.7 个百分点。"
+    },
+    {
+      "paper": "Conformal Seed Selection",
+      "note": "首步早筛种子；四步 Schnell 的 10 个种子中 top-3 命中 96.7%，平均仅需完成 2.31 个。"
+    }
+  ],
+  "2026-12-28": [
+    {
+      "paper": "FlowDice",
+      "note": "四步 SD3.5 前向免反传：训练 98.7 vs 224 H200 GPU·h（对 RTDMD），但评分图像多 5.48 倍。"
+    },
+    {
+      "paper": "AXEL + SRD",
+      "note": "三轴 Attention + 全局低秩补偿；同 3 NFE，Wan 1.3B 去噪 2.01→0.72s；短 rollout 监督改善蒸馏。"
+    },
+    {
+      "paper": "DiffusionART",
+      "note": "96 条同分布未见行的 step-30 验证，93 条 combined 上升，约 89.6% 的均值增量来自 HPSv3。"
+    }
+  ]
+}
